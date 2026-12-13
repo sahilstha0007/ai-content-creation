@@ -45,7 +45,7 @@ jobs:
         run: |
           if [ -n "${{ inputs.story_path }}" ]; then
             mkdir -p ../episode
-            cp "${{ inputs.story_path }}"/* ../episode/
+            cp "${GITHUB_WORKSPACE}/${{ inputs.story_path }}"/* ../episode/
           else
             python scripts/new_story.py ../episode --example "${{ inputs.example }}"
           fi
