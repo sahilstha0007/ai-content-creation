@@ -1,0 +1,325 @@
+{
+  "title": "The light that went out",
+  "subject": "blocks",
+  "tail": 0.6,
+  "blocks": [
+    {
+      "id": "sea",
+      "type": "sea",
+      "options": {
+        "storm": 0.7,
+        "color": "#0b1a2b"
+      }
+    },
+    {
+      "id": "waves",
+      "type": "waves",
+      "options": {
+        "storm": 0.95,
+        "color": "#0e2233",
+        "wall": true
+      }
+    },
+    {
+      "id": "boat",
+      "type": "boat",
+      "options": {
+        "water": true,
+        "fisherman": true,
+        "travel": 7,
+        "color": "#2f2a22",
+        "coat": "#e39818",
+        "cap": "#ae3f24"
+      }
+    },
+    {
+      "id": "harbour",
+      "type": "harbour",
+      "options": {
+        "count": 4,
+        "beacon": true,
+        "storm": 0.45,
+        "water": true,
+        "wall": true
+      }
+    },
+    {
+      "id": "volcano",
+      "type": "volcano",
+      "options": {
+        "eruption": 0.8,
+        "glow": "#ff6a1e"
+      }
+    },
+    {
+      "id": "man",
+      "type": "fisherman",
+      "options": {
+        "rail": true,
+        "deck": true,
+        "coat": "#e39818",
+        "cap": "#ae3f24"
+      }
+    },
+    {
+      "id": "shore",
+      "type": "coast",
+      "options": {
+        "lava": false,
+        "wall": false,
+        "boats": 3,
+        "houses": 20,
+        "fisherman": false
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "at": 0,
+      "end": 3.2,
+      "scene": "boat",
+      "view": "broadside",
+      "voice": "At first light, the harbour lights went out.",
+      "depthMix": 0.58,
+      "mist": 0.18,
+      "state": {
+        "storm": 0.5,
+        "travel": 5,
+        "look": -0.2
+      },
+      "move": {
+        "launch": true,
+        "orbit": [
+          -0.12,
+          0
+        ]
+      },
+      "transition": {
+        "type": "cut"
+      }
+    },
+    {
+      "id": 2,
+      "at": 3.2,
+      "end": 6.0,
+      "scene": "sea",
+      "view": "horizon",
+      "voice": "One boat was still out past the wall.",
+      "depthMix": 0.66,
+      "mist": 0.24,
+      "state": {
+        "storm": 0.85
+      },
+      "move": {
+        "orbit": [
+          0.1,
+          0
+        ],
+        "crane": [
+          0,
+          0.06
+        ]
+      },
+      "transition": {
+        "type": "whip",
+        "out": 0.15,
+        "in": -0.16
+      }
+    },
+    {
+      "id": 3,
+      "at": 6.0,
+      "end": 9.0,
+      "scene": "harbour",
+      "view": "entrance",
+      "voice": "The beacon was dead. The reef was black.",
+      "depthMix": 0.55,
+      "mist": 0.22,
+      "state": {
+        "storm": 0.5,
+        "beacon": 0,
+        "wall": true
+      },
+      "move": {
+        "orbit": [
+          0.14,
+          0
+        ],
+        "push": 0.05
+      },
+      "transition": {
+        "type": "pan",
+        "turn": 0.16,
+        "push": 0.05
+      }
+    },
+    {
+      "id": 4,
+      "at": 9.0,
+      "end": 11.8,
+      "scene": "waves",
+      "view": "swell",
+      "voice": "The sea was already over the wall.",
+      "depthMix": 0.2,
+      "mist": 0.26,
+      "state": {
+        "storm": 0.95
+      },
+      "move": {
+        "crane": [
+          0,
+          0.08
+        ],
+        "push": 0.07
+      },
+      "transition": {
+        "type": "push",
+        "push": 0.18
+      }
+    },
+    {
+      "id": 5,
+      "at": 11.8,
+      "end": 15.0,
+      "scene": "boat",
+      "view": "bow",
+      "voice": "So he turned the bow toward the one light left.",
+      "depthMix": 0.4,
+      "mist": 0.2,
+      "state": {
+        "storm": 0.55,
+        "travel": 9,
+        "look": 0.15
+      },
+      "move": {
+        "push": 0.1,
+        "crane": 0.05
+      },
+      "transition": {
+        "type": "whip",
+        "out": -0.15,
+        "in": 0.16
+      }
+    },
+    {
+      "id": 6,
+      "at": 15.0,
+      "end": 17.8,
+      "scene": "volcano",
+      "view": "cone",
+      "voice": "The mountain had been glowing all week.",
+      "depthMix": 0.68,
+      "mist": 0.24,
+      "state": {
+        "eruption": 0.85,
+        "smoke": 1.1
+      },
+      "move": {
+        "orbit": [
+          0.1,
+          0.04
+        ],
+        "push": 0.05
+      },
+      "transition": {
+        "type": "pan",
+        "turn": -0.18,
+        "push": 0.04
+      }
+    },
+    {
+      "id": 7,
+      "at": 17.8,
+      "end": 21.0,
+      "scene": "boat",
+      "view": "deck",
+      "voice": "He held the wheel on the glow and counted.",
+      "depthMix": 0.14,
+      "mist": 0.2,
+      "state": {
+        "storm": 0.55,
+        "travel": 6,
+        "look": 0.1
+      },
+      "move": {
+        "launch": true,
+        "orbit": [
+          0.12,
+          0
+        ]
+      },
+      "transition": {
+        "type": "swap",
+        "radius": 0.13
+      }
+    },
+    {
+      "id": 8,
+      "at": 21.0,
+      "end": 24.6,
+      "scene": "man",
+      "view": "portrait",
+      "voice": "Forty years in this bay. He knew every rock by its sound.",
+      "depthMix": 0.08,
+      "mist": 0.18,
+      "state": {
+        "look": 0.12
+      },
+      "move": {
+        "push": 0.09
+      },
+      "transition": {
+        "type": "match"
+      }
+    },
+    {
+      "id": 9,
+      "at": 24.6,
+      "end": 27.8,
+      "scene": "harbour",
+      "view": "basin",
+      "voice": "By seven, nine boats came home behind him.",
+      "depthMix": 0.55,
+      "mist": 0.16,
+      "state": {
+        "storm": 0.16,
+        "beacon": 1
+      },
+      "move": {
+        "orbit": [
+          -0.12,
+          0
+        ],
+        "crane": 0.05
+      },
+      "transition": {
+        "type": "whip",
+        "out": 0.16,
+        "in": -0.15
+      }
+    },
+    {
+      "id": 10,
+      "at": 27.8,
+      "end": 31.4,
+      "scene": "shore",
+      "view": "aerial",
+      "voice": "The light was never the beacon. It was the mountain.",
+      "depthMix": 0.6,
+      "mist": 0.2,
+      "state": {
+        "eruption": 0.7,
+        "smoke": 0.9
+      },
+      "move": {
+        "push": -0.16,
+        "crane": 0.06
+      },
+      "transition": {
+        "type": "push",
+        "push": -0.12
+      }
+    }
+  ]
+}
