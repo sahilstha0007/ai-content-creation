@@ -1,0 +1,21 @@
+{
+  "title": "The Long Way Down",
+  "lines": [
+    {"id": "bo1", "speaker": "Bo", "voice": "af_sky", "pause_before": 1.0,
+     "text": "One bite. That's all it takes to start a thirty-foot journey."},
+    {"id": "bo2", "speaker": "Bo", "voice": "af_sky", "pause_before": 0.8,
+     "text": "Chew, swallow, and hold on. This tube's got muscles that squeeze me along. No gravity required."},
+    {"id": "acid", "speaker": "Mr. Acid", "voice": "am_michael", "pause_before": 0.8,
+     "text": "pH two, baby. I could dissolve a razor blade. And I do, sometimes."},
+    {"id": "bo3", "speaker": "Bo", "voice": "af_sky", "pause_before": 0.25,
+     "text": "That's... comforting."},
+    {"id": "villy", "speaker": "Villy", "voice": "af_bella", "pause_before": 0.8,
+     "text": "Nutrieeents! Mine, mine, mine. Every bit of this gets grabbed and shipped to your blood."},
+    {"id": "bile", "speaker": "Bile", "voice": "am_adam", "pause_before": 0.8,
+     "text": "Fats? I break 'em up. Call it emulsification. The liver's the real boss, though."},
+    {"id": "gus", "speaker": "Gus", "voice": "bm_george", "pause_before": 0.8,
+     "text": "Water, back to the body. And me and my buddies? We help out. Rent-free, though."},
+    {"id": "bo4", "speaker": "Bo", "voice": "af_sky", "pause_before": 1.0,
+     "text": "Mouth to exit. Nine meters. Respect the pipeline."}
+  ]
+}

@@ -1,0 +1,41 @@
+name: Voice-over animatic
+
+# Records the character narration with Kokoro and burns captions on a dark
+# stage - the edit bed for the visuals of an episode.
+
+on:
+  workflow_dispatch:
+    inputs:
+      lines_path:
+        description: Repo path to the narration lines json
+        default: episodes/long-way-down/lines.json
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache voice models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/portrait-voice
+          key: portrait-voice-v1
+      - name: Install dependencies
+        run: pip install kokoro-onnx soundfile numpy
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Build animatic
+        run: python scripts/voice_over_video.py "${{ inputs.lines_path }}" out
+      - name: Upload animatic
+        uses: actions/upload-artifact@v4
+        with:
+          name: animatic
+          path: |
+            out/animatic.mp4
+            out/voice.wav
+            out/timeline.json
+          retention-days: 14
