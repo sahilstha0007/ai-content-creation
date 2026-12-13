@@ -69,7 +69,7 @@ def main():
            "-af", "acompressor=threshold=-20dB:ratio=4:attack=5:release=100:knee=6,"
                   "alimiter=limit=0.80:attack=5:release=60,"
                   f"loudnorm=I={LUFS}:TP={TP}:LRA=9,"
-                  f"aresample={SR},apad=whole_len={TOTAL * 2},atrim=end_sample={TOTAL * 2}",
+                  f"aresample={SR},apad=whole_len={TOTAL},atrim=end_sample={TOTAL}",
            "-ac", "2", "-c:a", "pcm_s16le", str(out))
 
     # verify

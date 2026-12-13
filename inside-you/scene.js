@@ -1,4 +1,4 @@
-// INSIDE YOU — procedural 3D anatomy short. 1920x1080, 24 fps.
+// INSIDE YOU — procedural 3D anatomy short. 1080x1920, 24 fps.
 // Scene timeline in seconds; window.REEL.renderFrame(i) renders frame i.
 //
 // Characters built from primitives: Captain Cell (biconcave disc, hat),
@@ -12,7 +12,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const W = 1920, H = 1080, FPS = 24, DURATION = 90.0;
+const W = 1080, H = 1920, FPS = 24, DURATION = 90.0;
 const TOTAL_FRAMES = Math.round(DURATION * FPS);
 const TAU = Math.PI * 2;
 
@@ -29,7 +29,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x08080f);
 scene.fog = new THREE.Fog(0x0a0a14, 40, 130);
 
-const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 400);
+const camera = new THREE.PerspectiveCamera(46, W / H, 0.1, 400);
 
 // generated studio environment so MeshStandard materials get real reflections
 {
@@ -596,54 +596,57 @@ function setFor(name) {
 
 // ---------------------------------------------------------------- camera work
 function applyCamera(setName, u, t) {
-  // u: 0..1 through the shot, t: absolute seconds
+  // Tall frame: keep subjects centred and use vertical headroom for scale.
   camera.up.set(0, 1, 0);
   const shake = (amt, freq) => new THREE.Vector3(
     Math.sin(t * freq) * amt, Math.cos(t * freq * 1.3) * amt, 0);
 
   if (setName === 'studio' || setName === 'outro') {
-    // slow orbit around the translucent body, then push in
-    const a = lerp(-0.5, 0.85, smooth(u)) + (setName === 'outro' ? 1.4 : 0);
-    const rad = setName === 'outro' ? lerp(5.2, 11.5, easeOut(u)) : lerp(13, 6.5, smooth(u));
-    const h = lerp(2.4, 1.1, smooth(u));
-    camera.position.set(Math.sin(a) * rad, h, Math.cos(a) * rad);
-    camera.lookAt(0, lerp(1.2, 0.9, smooth(u)), 0);
-    if (setName === 'studio' && u > 0.72) {
+    // orbit wide enough that the whole body fits the height
+    const a = lerp(-0.55, 0.75, smooth(u)) + (setName === 'outro' ? 1.2 : 0);
+    const rad = setName === 'outro' ? lerp(9.5, 17.0, easeOut(u)) : lerp(19, 10.5, smooth(u));
+    camera.position.set(Math.sin(a) * rad, lerp(2.8, 1.6, smooth(u)), Math.cos(a) * rad);
+    camera.lookAt(0, lerp(1.0, 0.7, smooth(u)), 0);
+    if (setName === 'studio' && u > 0.74) {
       // dive into the chest
-      const d = easeIn((u - 0.72) / 0.28);
-      camera.position.lerp(new THREE.Vector3(0.2, 1.05, 1.3), d);
+      const d = easeIn((u - 0.74) / 0.26);
+      camera.position.lerp(new THREE.Vector3(0.25, 1.05, 1.6), d);
       camera.lookAt(0.1, 1.0, 0.2);
     }
   } else if (setName === 'heart') {
-    const a = lerp(-0.9, 0.7, smooth(u));
-    const rad = lerp(11, 6.4, smooth(u));
-    camera.position.set(Math.sin(a) * rad, lerp(1.5, -0.6, smooth(u)), Math.cos(a) * rad);
-    camera.lookAt(0, -0.4, 0);
-    camera.position.add(shake(0.06, 6.5));
+    // inside the chamber: pull back, stay low
+    const a = lerp(-0.8, 0.6, smooth(u));
+    const rad = lerp(16, 10.5, smooth(u));
+    camera.position.set(Math.sin(a) * rad, lerp(2.6, 0.2, smooth(u)), Math.cos(a) * rad);
+    camera.lookAt(0, -0.2, 0);
+    camera.position.add(shake(0.07, 6.5));
   } else if (setName === 'lung') {
-    const a = lerp(0.4, -0.5, smooth(u));
-    camera.position.set(Math.sin(a) * lerp(9, 6.5, smooth(u)), lerp(1.4, 0.2, smooth(u)), Math.cos(a) * lerp(9, 6.5, smooth(u)));
-    camera.lookAt(0, 0, -2);
+    const a = lerp(0.45, -0.45, smooth(u));
+    const rad = lerp(15, 11, smooth(u));
+    camera.position.set(Math.sin(a) * rad, lerp(2.2, 0.6, smooth(u)), Math.cos(a) * rad);
+    camera.lookAt(0, 0.2, -2);
   } else if (setName === 'vessel') {
-    // fly down the vessel: ride the path
     const path = vesselSet.userData.path;
-    const t0 = lerp(0.02, 0.16, smooth(u));
-    const p = path.getPointAt(t0);
-    const p2 = path.getPointAt(Math.min(0.99, t0 + 0.035));
-    camera.position.copy(p).add(new THREE.Vector3(Math.sin(u * 3.1) * 1.6, 0.8 + Math.cos(u * 2.2) * 0.6, 0));
-    camera.lookAt(p2);
+    const k = lerp(0.03, 0.14, smooth(u));
+    const p = path.getPointAt(k);
+    const ahead = path.getPointAt(Math.min(0.99, k + 0.04));
+    // sit inside the tube, slightly below centre so the highway reads as a road
+    camera.position.copy(p).add(new THREE.Vector3(0, -1.5 + Math.sin(u * 2.4) * 0.5, 0));
+    camera.lookAt(ahead.x, ahead.y - 1.2, ahead.z);
     camera.position.add(shake(0.05, 9));
   } else if (setName === 'brain') {
-    const a = lerp(-0.4, 0.5, smooth(u));
-    const rad = lerp(6.2, 4.2, smooth(u));
-    camera.position.set(Math.sin(a) * rad, lerp(1.0, 0.1, smooth(u)), Math.cos(a) * rad + 2.2);
-    camera.lookAt(0, 0.1, 1.4);
+    // back off so the whole neuron and its synapse fit
+    const a = lerp(-0.45, 0.45, smooth(u));
+    const rad = lerp(9.5, 7.2, smooth(u));
+    camera.position.set(Math.sin(a) * rad, lerp(1.2, 0.2, smooth(u)), Math.cos(a) * rad + 1.0);
+    camera.lookAt(0, -0.35, 1.0);
   } else if (setName === 'tissue') {
-    const a = lerp(-0.6, 0.5, smooth(u));
-    const rad = lerp(10.5, 7.4, smooth(u));
-    camera.position.set(Math.sin(a) * rad, lerp(1.2, -0.2, smooth(u)), Math.cos(a) * rad);
-    camera.lookAt(0, 0.2, -2);
-    camera.position.add(shake(0.07, 7.2));
+    // wide enough to hold germ + neutrophil together
+    const a = lerp(-0.5, 0.35, smooth(u));
+    const rad = lerp(17, 12.5, smooth(u));
+    camera.position.set(Math.sin(a) * rad, lerp(2.0, 0.4, smooth(u)), Math.cos(a) * rad);
+    camera.lookAt(-1.0, 0.0, -1.0);
+    camera.position.add(shake(0.06, 7.2));
   }
 }
 
@@ -705,11 +708,11 @@ function update(t) {
     CAP.visible = true;
     const cyc = (local * 0.42) % 1;
     const ang = lerp(-1.0, 1.4, cyc);
-    const rad = lerp(6.6, 3.0, cyc);
-    CAP.position.set(Math.cos(ang) * rad, lerp(2.4, -2.2, cyc), Math.sin(ang) * rad);
+    const rad = lerp(7.4, 4.4, cyc);
+    CAP.position.set(Math.cos(ang) * rad, lerp(2.8, -1.4, cyc), Math.sin(ang) * rad);
     CAP.rotation.y = -ang + Math.PI / 2;
     CAP.rotation.z = Math.sin(t * 3.2) * 0.12;
-    CAP.scale.setScalar(0.5);
+    CAP.scale.setScalar(0.62);
   }
 
   if (shot.set === 'lung') {
@@ -723,7 +726,7 @@ function update(t) {
 
     // O2 / CO2 molecule exchange around Captain Cell
     CAP.visible = true;
-    CAP.position.set(lerp(-1.2, 0.8, smooth(u)), Math.sin(local * 1.4) * 0.18, 1.2);
+    CAP.position.set(lerp(-0.6, 0.5, smooth(u)), Math.sin(local * 1.4) * 0.18, 3.0);
     CAP.rotation.y = lerp(-0.6, 0.4, smooth(u));
     CAP.scale.setScalar(0.55);
     const exchange = active.userData.exchange || (active.userData.exchange = (() => {
@@ -777,9 +780,9 @@ function update(t) {
     });
 
     NEU.visible = true;
-    NEU.position.set(lerp(-0.35, 0.3, smooth(u)), lerp(-1.0, -0.5, smooth(u)), 1.5);
+    NEU.position.set(lerp(-0.25, 0.2, smooth(u)), lerp(-0.9, -0.5, smooth(u)), 0.8);
     NEU.rotation.y = lerp(0.3, -0.25, smooth(u));
-    NEU.scale.setScalar(2.3);
+    NEU.scale.setScalar(1.45);
     const { sparks, synapse } = NEU.userData;
     sparks.forEach((s, i) => {
       const d = s.userData;
@@ -809,33 +812,34 @@ function update(t) {
     const hack = 1 + Math.sin(t * 9) * 0.12;
     wound.scale.setScalar(hack);
 
-    // Germ hacks at the wall
+    // Germ hacks at the wall, in front of the camera plane
     GERM.visible = true;
     const gIn = smooth(local / 1.2);
-    GERM.position.set(lerp(-4.4, -2.2, easeOut(gIn)), -0.2 + Math.sin(local * 3.4) * 0.12, lerp(-6.5, -7.6, gIn));
-    GERM.rotation.y = 0.35;
+    const germPos = new THREE.Vector3(lerp(-5.2, -3.0, easeOut(gIn)), 0.1 + Math.sin(local * 3.4) * 0.14, lerp(2.0, 1.2, gIn));
+    GERM.position.copy(germPos);
+    GERM.rotation.y = -0.5;
     GERM.rotation.z = Math.sin(local * 5.1) * 0.16;
-    GERM.scale.setScalar(0.9);
+    GERM.scale.setScalar(1.15);
 
     // Spike slides in and engulfs
     SPK.visible = true;
     const sIn = smooth((local - 1.4) / 2.2);
     const engulf = smooth((local - 4.0) / 1.6);
-    const from = new THREE.Vector3(7.2, 1.4, 2.2);
-    const to = new THREE.Vector3(GERM.position.x + 0.9, GERM.position.y + 0.2, GERM.position.z);
+    const from = new THREE.Vector3(6.6, 1.8, 4.4);
+    const to = new THREE.Vector3(germPos.x + 1.5, germPos.y + 0.1, germPos.z + 0.5);
     const target = from.clone().lerp(to, sIn);
     const wobble = new THREE.Vector3(Math.sin(local * 4) * 0.25, Math.cos(local * 3.2) * 0.2, 0);
     SPK.position.copy(target).add(wobble);
     SPK.rotation.y = lerp(2.6, 0.6, sIn);
     SPK.rotation.z = Math.sin(local * 3) * 0.2;
-    const swell = 1 + engulf * 0.55;
-    SPK.scale.setScalar(lerp(0.95, 1.25, sIn) * swell);
+    const swell = 1 + engulf * 0.35;
+    SPK.scale.setScalar(lerp(0.85, 1.05, sIn) * swell);
     SPK.userData.spikes.forEach((c, i) => {
       const base = 0.62 + 0.42;
       c.position.copy(c.position.clone().normalize().multiplyScalar(base + Math.sin(t * 6 + i) * 0.02 + engulf * 0.12));
     });
     // germ shrinks as it gets engulfed
-    GERM.scale.setScalar(lerp(0.9, 0.25, engulf));
+    GERM.scale.setScalar(lerp(1.15, 0.45, engulf));
     GERM.position.y = lerp(GERM.position.y, SPK.position.y, engulf * 0.9);
   }
 }
@@ -843,11 +847,11 @@ function update(t) {
 // ---------------------------------------------------------------- captions
 const capEl = document.createElement('div');
 capEl.style.cssText = `
-  position:fixed;left:0;right:0;bottom:78px;text-align:center;
+  position:fixed;left:0;right:0;bottom:330px;text-align:center;
   font-family:"DejaVu Sans",Arial,sans-serif;font-weight:bold;
-  font-size:64px;letter-spacing:.5px;color:#fff;
-  text-shadow:0 4px 18px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.9);
-  pointer-events:none;padding:0 120px;line-height:1.18;`;
+  font-size:52px;letter-spacing:.4px;color:#fff;
+  text-shadow:0 4px 18px rgba(0,0,0,.9),0 0 4px rgba(0,0,0,.95);
+  pointer-events:none;padding:0 70px;line-height:1.24;`;
 document.body.appendChild(capEl);
 
 const TITLE = document.createElement('div');
@@ -855,8 +859,8 @@ TITLE.style.cssText = `
   position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   font-family:"DejaVu Sans",Arial,sans-serif;font-weight:bold;color:#e8382f;
   background:rgba(10,6,8,.0);opacity:0;pointer-events:none;`;
-TITLE.innerHTML = `<div style="font-size:190px;letter-spacing:10px;">INSIDE YOU</div>
-  <div style="font-size:44px;color:#f2e6cf;letter-spacing:6px;margin-top:10px;">A TOUR IN 37 TRILLION STEPS</div>`;
+TITLE.innerHTML = `<div style="font-size:126px;letter-spacing:4px;text-align:center;line-height:1.06;">INSIDE<br>YOU</div>
+  <div style="font-size:30px;color:#f2e6cf;letter-spacing:4px;margin-top:22px;text-align:center;padding:0 80px;">A TOUR IN 37 TRILLION STEPS</div>`;
 document.body.appendChild(TITLE);
 
 // caption lines per shot, with the word timing approximated evenly

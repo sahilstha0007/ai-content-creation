@@ -72,7 +72,7 @@ const page = await browser.newPage();
 page.on('console', m => { const t = m.text(); if (m.type() === 'error' || /REEL|error/i.test(t)) console.log('[browser]', t); });
 page.on('pageerror', e => console.log('[pageerror]', e.message));
 
-const W = preview ? 960 : 1920, H = preview ? 540 : 1080;
+const W = preview ? 540 : 1080, H = preview ? 960 : 1920;
 await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
 await page.goto(`http://127.0.0.1:${port}/index.html`);
 await page.waitForFunction('window.REEL && window.REEL.ready === true', { timeout: 120000 });
