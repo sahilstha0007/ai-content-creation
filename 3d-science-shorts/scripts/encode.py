@@ -13,8 +13,8 @@ LUFS = -14.0
 CEILING = -1.0
 # Tame speech peaks first: without this the true-peak ceiling caps the
 # loudness gain and the -14 LUFS target is unreachable.
-PRE = ('acompressor=threshold=-16dB:ratio=3:attack=8:release=120:knee=4,'
-       'alimiter=limit=0.85:attack=5:release=60,')
+PRE = ('acompressor=threshold=-20dB:ratio=4:attack=5:release=100:knee=6,'
+       'alimiter=limit=0.80:attack=5:release=60,')
 
 
 def ffmpeg(*args, report=False):
