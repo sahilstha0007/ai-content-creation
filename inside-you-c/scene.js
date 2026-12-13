@@ -580,11 +580,11 @@ for (const c of [CAP, NEU, SPK, GERM]) { c.visible = false; scene.add(c); }
 const bodyGroup = new THREE.Group();
 {
   const shellMat = new THREE.MeshStandardMaterial({
-    color: 0xbcdcff, transparent: true, opacity: 0.3, roughness: 0.14, metalness: 0.05,
-    emissive: 0x3a6ac8, emissiveIntensity: 0.9,
+    color: 0xcfe6ff, transparent: true, opacity: 0.34, roughness: 0.12, metalness: 0.05,
+    emissive: 0x4f86e8, emissiveIntensity: 1.5,
     side: THREE.DoubleSide, depthWrite: false,
   });
-  const wireMat = new THREE.MeshBasicMaterial({ color: 0xbcdcff, wireframe: true, transparent: true, opacity: 0.75 });
+  const wireMat = new THREE.MeshBasicMaterial({ color: 0xd8ecff, wireframe: true, transparent: true, opacity: 0.85 });
 
   // graphic poster backdrop: soft teal glow + warm ring, sits behind the body
   const backdrop = new THREE.Group();
@@ -628,6 +628,14 @@ const bodyGroup = new THREE.Group();
   body.add(heart, lungL, lungR, brain, gut);
   body.userData = { heart, lungL, lungR, brain, gut };
   bodyGroup.add(body);
+
+  // fills the translucent torso from inside so the glowing organs pop
+  const innerLight = new THREE.PointLight(0x9fc4ff, 30, 8, 2);
+  innerLight.position.set(0, 1.0, 0.4);
+  body.add(innerLight);
+  const innerLight2 = new THREE.PointLight(0xff8ea0, 16, 6, 2);
+  innerLight2.position.set(-0.3, 0.6, 0.6);
+  body.add(innerLight2);
 
   bodyGroup.userData = { backdrop, body };
 }
@@ -1080,11 +1088,12 @@ function update(t) {
     });
 
     CAP.visible = true;
-    // hero stays inside the tube, ahead of camera, banking with the road
-    placeInView(CAP, Math.sin(local * 1.6) * 0.14, 0.22 + Math.cos(local * 1.5) * 0.03, 3.0);
+    // hero stays inside the tube, ahead of camera and clear of the near wall,
+    // banking with the road so it reads as driving through the vessel
+    placeInView(CAP, Math.sin(local * 1.6) * 0.14, 0.2 + Math.cos(local * 1.5) * 0.03, 3.6);
     CAP.rotation.set(0, Math.PI * 0.9, Math.sin(local * 2.6) * 0.22);
-    CAP.scale.setScalar(0.62);
-    heroLight.position.copy(CAP.position).add(V(0.9, 1.3, 1.4)); heroLight.intensity = 24; heroFill.position.copy(CAP.position).add(V(-1.2, -0.3, 1.0)); heroFill.intensity = 12;
+    CAP.scale.setScalar(0.95);
+    heroLight.position.copy(CAP.position).add(V(0.9, 1.3, 1.4)); heroLight.intensity = 26; heroFill.position.copy(CAP.position).add(V(-1.2, -0.3, 1.0)); heroFill.intensity = 14;
   }
 
   if (shot.set === 'brain') {
@@ -1228,7 +1237,6 @@ function shotOf(t) {
 }
 function currentSetName(t) { return shotOf(t).set; }
 
-update(0);
-window.REEL.renderFrame(0);
+window.REEL.renderFrame(0); // also primes camera + sets ready
 window.REEL.ready = true;
 console.log('REEL ready', TOTAL_FRAMES, 'frames');
