@@ -1,0 +1,75 @@
+{
+  "title": "The umbrella that picked Momo",
+  "subject": "blocks",
+  "tail": 0.6,
+  "blocks": [
+    {"id": "momo", "type": "momo"}
+  ],
+  "shots": [
+    {"id": 1, "at": 0, "end": 2.8, "scene": "momo", "view": "park",
+     "voice": "In this town, umbrellas fall from the sky.",
+     "depthMix": 0.2,
+     "move": {"launch": true},
+     "transition": {"type": "cut"}},
+
+    {"id": 2, "at": 2.8, "end": 4.8, "scene": "momo", "view": "park",
+     "voice": "Red. Blue. Green.",
+     "depthMix": 0.18,
+     "move": {"push": 0.05},
+     "transition": {"type": "whip", "out": 0.15, "in": -0.16}},
+
+    {"id": 3, "at": 4.8, "end": 7.2, "scene": "momo", "view": "face",
+     "voice": "Every umbrella picks a child.",
+     "depthMix": 0.04,
+     "move": {"crane": [0, 0.04]},
+     "transition": {"type": "push", "push": 0.18}},
+
+    {"id": 4, "at": 7.2, "end": 9.6, "scene": "momo", "view": "face",
+     "voice": "Momo waits by the puddle.",
+     "state": {"mood": "happy"},
+     "depthMix": 0.04,
+     "move": {"push": 0.05},
+     "transition": {"type": "match"}},
+
+    {"id": 5, "at": 9.6, "end": 11.6, "scene": "momo", "view": "face",
+     "voice": "No umbrella comes.",
+     "state": {"mood": "sleepy"},
+     "depthMix": 0.04,
+     "move": {"push": 0.04},
+     "transition": {"type": "match"}},
+
+    {"id": 6, "at": 11.6, "end": 14.4, "scene": "momo", "view": "catch",
+     "voice": "Then a little yellow one lands in her hands.",
+     "state": {"mood": "wow"},
+     "depthMix": 0.06,
+     "move": {"crane": [0, 0.04]},
+     "transition": {"type": "swap", "radius": 0.13}},
+
+    {"id": 7, "at": 14.4, "end": 16.4, "scene": "momo", "view": "catch",
+     "voice": "It is small. Too small.",
+     "state": {"mood": "wow"},
+     "depthMix": 0.05,
+     "move": {"push": 0.05},
+     "transition": {"type": "match"}},
+
+    {"id": 8, "at": 16.4, "end": 19.0, "scene": "momo", "view": "fly",
+     "voice": "But it grows, and it lifts her up.",
+     "state": {"rise": 0.45, "mood": "happy"},
+     "depthMix": 0.12,
+     "move": {"crane": [0, 0.05]},
+     "transition": {"type": "whip", "out": -0.15, "in": 0.16}},
+
+    {"id": 9, "at": 19.0, "end": 21.4, "scene": "momo", "view": "fly",
+     "voice": "Up past the trees, up past the clouds.",
+     "state": {"rise": 1, "mood": "wow"},
+     "depthMix": 0.25,
+     "move": {"orbit": [0.12, 0]},
+     "transition": {"type": "match"}},
+
+    {"id": 10, "at": 21.4, "end": 24.4, "scene": "momo", "view": "park",
+     "voice": "In this town, umbrellas fall. One of them is yours.",
+     "depthMix": 0.2,
+     "move": {"push": -0.14},
+     "transition": {"type": "push", "push": -0.12}}
+  ]
+}
