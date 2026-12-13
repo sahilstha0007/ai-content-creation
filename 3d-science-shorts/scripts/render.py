@@ -143,7 +143,7 @@ async def capture(page, jobs, software, resume=False):
             for i, (t, path) in enumerate(jobs):
                 if resume and path.is_file():
                     continue
-                await asyncio.wait_for(tab.shot(t, path), 60)
+                await asyncio.wait_for(tab.shot(t, path), 180)
                 if i % 30 == 0:
                     print(i + 1, 'of', len(jobs), flush=True)
         finally:
