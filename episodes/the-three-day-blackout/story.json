@@ -1,0 +1,557 @@
+{
+  "title": "The three-day blackout",
+  "subject": "blocks",
+  "tail": 0.6,
+  "blocks": [
+    {
+      "id": "bloxy",
+      "type": "bloxy"
+    }
+  ],
+  "timing": {
+    "captionHold": null
+  },
+  "shots": [
+    {
+      "id": 1,
+      "at": 0,
+      "end": 2,
+      "scene": "bloxy",
+      "view": "world",
+      "voice": "On Halloween weekend, Roblox went dark.",
+      "groups": [
+        3,
+        3
+      ],
+      "depthMix": 0.5,
+      "mist": 0.12,
+      "timing": {
+        "clock": "seconds"
+      },
+      "transition": {
+        "type": "cut"
+      },
+      "move": {
+        "launch": true
+      }
+    },
+    {
+      "id": 2,
+      "at": 2,
+      "end": 4,
+      "scene": "bloxy",
+      "view": "join",
+      "voice": "Millions tapped join and nothing happened.",
+      "groups": [
+        3,
+        3
+      ],
+      "depthMix": 0.3,
+      "mist": 0.12,
+      "timing": {
+        "clock": "seconds"
+      },
+      "transition": {
+        "type": "match"
+      },
+      "move": {
+        "push": 0.05
+      }
+    },
+    {
+      "id": 3,
+      "at": 4,
+      "end": 6.2,
+      "scene": "bloxy",
+      "view": "portal",
+      "voice": "The portal stayed shut for three days.",
+      "groups": [
+        3,
+        2,
+        2
+      ],
+      "depthMix": 0.65,
+      "mist": 0.12,
+      "timing": {
+        "clock": "seconds"
+      },
+      "transition": {
+        "type": "match"
+      }
+    },
+    {
+      "id": 4,
+      "at": 6.2,
+      "end": 8,
+      "scene": "bloxy",
+      "view": "queue",
+      "voice": "Some blamed a food promotion.",
+      "groups": [
+        3,
+        2
+      ],
+      "depthMix": 0.4,
+      "mist": 0.12,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "pan",
+        "radius": 0.12,
+        "turn": 0.14,
+        "push": 0
+      },
+      "state": {
+        "frozen": true
+      }
+    },
+    {
+      "id": 5,
+      "at": 8,
+      "end": 10,
+      "scene": "bloxy",
+      "view": "band",
+      "voice": "Roblox said that rumor was false.",
+      "groups": [
+        3,
+        3
+      ],
+      "depthMix": 0.35,
+      "mist": 0.12,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "push",
+        "radius": 0.12,
+        "turn": 0,
+        "push": 0.16
+      }
+    },
+    {
+      "id": 6,
+      "at": 10,
+      "end": 11.8,
+      "scene": "bloxy",
+      "view": "queue",
+      "voice": "No promotion caused this outage.",
+      "groups": [
+        3,
+        2
+      ],
+      "depthMix": 0.45,
+      "mist": 0.12,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "match"
+      },
+      "state": {
+        "frozen": true
+      }
+    },
+    {
+      "id": 7,
+      "at": 11.8,
+      "end": 13.8,
+      "scene": "bloxy",
+      "view": "portal",
+      "voice": "No crowd surge caused it either.",
+      "groups": [
+        3,
+        3
+      ],
+      "depthMix": 0.6,
+      "mist": 0.12,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "pan",
+        "radius": 0.12,
+        "turn": -0.13,
+        "push": 0
+      }
+    },
+    {
+      "id": 8,
+      "at": 13.8,
+      "end": 15.8,
+      "scene": "bloxy",
+      "view": "engineers",
+      "voice": "Deep inside, the core system slowed.",
+      "groups": [
+        3,
+        3
+      ],
+      "depthMix": 0.2,
+      "mist": 0.05,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "swap",
+        "radius": 0.13,
+        "turn": 0,
+        "push": 0
+      },
+      "state": {
+        "failed": true
+      }
+    },
+    {
+      "id": 9,
+      "at": 15.8,
+      "end": 17.8,
+      "scene": "bloxy",
+      "view": "portal",
+      "voice": "Services could not find each other.",
+      "groups": [
+        3,
+        3
+      ],
+      "depthMix": 0.45,
+      "mist": 0.12,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "whip",
+        "out": -0.15,
+        "in": 0.16,
+        "radius": 0.108,
+        "push": 0.026
+      }
+    },
+    {
+      "id": 10,
+      "at": 17.8,
+      "end": 19.8,
+      "scene": "bloxy",
+      "view": "engineers",
+      "voice": "So games could not start at all.",
+      "groups": [
+        3,
+        2,
+        2
+      ],
+      "depthMix": 0.18,
+      "mist": 0.05,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "pan",
+        "radius": 0.12,
+        "turn": 0.15,
+        "push": 0
+      },
+      "state": {
+        "failed": true
+      }
+    },
+    {
+      "id": 11,
+      "at": 19.8,
+      "end": 21.8,
+      "scene": "bloxy",
+      "view": "fix",
+      "voice": "Engineers worked through the night.",
+      "groups": [
+        3,
+        2
+      ],
+      "depthMix": 0.25,
+      "mist": 0.05,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "push",
+        "radius": 0.12,
+        "turn": 0,
+        "push": 0.18
+      }
+    },
+    {
+      "id": 12,
+      "at": 21.8,
+      "end": 23.8,
+      "scene": "bloxy",
+      "view": "discover",
+      "voice": "They found a tiny bug under load.",
+      "groups": [
+        3,
+        2,
+        2
+      ],
+      "depthMix": 0.2,
+      "mist": 0.05,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "pan",
+        "radius": 0.12,
+        "turn": -0.14,
+        "push": 0
+      }
+    },
+    {
+      "id": 13,
+      "at": 23.8,
+      "end": 25.6,
+      "scene": "bloxy",
+      "view": "fix",
+      "voice": "Early fixes failed too.",
+      "groups": [
+        2,
+        2
+      ],
+      "depthMix": 0.3,
+      "mist": 0.05,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "match"
+      },
+      "state": {
+        "failed": true
+      }
+    },
+    {
+      "id": 14,
+      "at": 25.6,
+      "end": 27.4,
+      "scene": "bloxy",
+      "view": "discover",
+      "voice": "Saturday, the hidden cause surfaced.",
+      "groups": [
+        3,
+        2
+      ],
+      "depthMix": 0.2,
+      "mist": 0.05,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "pan",
+        "radius": 0.12,
+        "turn": 0.15,
+        "push": 0
+      }
+    },
+    {
+      "id": 15,
+      "at": 27.4,
+      "end": 29.2,
+      "scene": "bloxy",
+      "view": "try",
+      "voice": "Still, nobody rushed the restart.",
+      "groups": [
+        3,
+        2
+      ],
+      "depthMix": 0.35,
+      "mist": 0.12,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "match"
+      }
+    },
+    {
+      "id": 16,
+      "at": 29.2,
+      "end": 31.2,
+      "scene": "bloxy",
+      "view": "return",
+      "voice": "Sunday, players returned in small waves.",
+      "groups": [
+        3,
+        3
+      ],
+      "depthMix": 0.4,
+      "mist": 0.12,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "push",
+        "radius": 0.12,
+        "turn": 0,
+        "push": 0.15
+      },
+      "state": {
+        "smallWave": true
+      },
+      "move": {
+        "push": 0.05
+      }
+    },
+    {
+      "id": 17,
+      "at": 31.2,
+      "end": 33.4,
+      "scene": "bloxy",
+      "view": "return",
+      "voice": "One wave at a time, checks passed.",
+      "groups": [
+        3,
+        2,
+        2
+      ],
+      "depthMix": 0.55,
+      "mist": 0.12,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "match"
+      },
+      "state": {
+        "smallWave": true
+      }
+    },
+    {
+      "id": 18,
+      "at": 33.4,
+      "end": 35.2,
+      "scene": "bloxy",
+      "view": "return",
+      "voice": "Then Roblox opened everywhere again.",
+      "groups": [
+        3,
+        2
+      ],
+      "depthMix": 0.4,
+      "mist": 0.12,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "whip",
+        "out": -0.14,
+        "in": 0.17,
+        "radius": 0.108,
+        "push": 0.026
+      }
+    },
+    {
+      "id": 19,
+      "at": 35.2,
+      "end": 37,
+      "scene": "bloxy",
+      "view": "portal",
+      "voice": "Seventy three hours had passed.",
+      "groups": [
+        3,
+        2
+      ],
+      "depthMix": 0.3,
+      "mist": 0.12,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "match"
+      }
+    },
+    {
+      "id": 20,
+      "at": 37,
+      "end": 38.8,
+      "scene": "bloxy",
+      "view": "engineers",
+      "voice": "No player accounts were lost.",
+      "groups": [
+        3,
+        2
+      ],
+      "depthMix": 0.2,
+      "mist": 0.05,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "pan",
+        "radius": 0.12,
+        "turn": 0.13,
+        "push": 0
+      }
+    },
+    {
+      "id": 21,
+      "at": 38.8,
+      "end": 40.6,
+      "scene": "bloxy",
+      "view": "world",
+      "voice": "No outsider broke in either.",
+      "groups": [
+        3,
+        2
+      ],
+      "depthMix": 0.5,
+      "mist": 0.12,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "swap",
+        "radius": 0.13,
+        "turn": 0,
+        "push": 0
+      }
+    },
+    {
+      "id": 22,
+      "at": 40.6,
+      "end": 42.6,
+      "scene": "bloxy",
+      "view": "celebrate",
+      "voice": "The blocky world lit up again.",
+      "groups": [
+        3,
+        3
+      ],
+      "depthMix": 0.45,
+      "mist": 0.12,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "pan",
+        "radius": 0.12,
+        "turn": -0.12,
+        "push": 0
+      }
+    },
+    {
+      "id": 23,
+      "at": 42.6,
+      "end": 45,
+      "scene": "bloxy",
+      "view": "celebrate",
+      "voice": "And the queue finally cheered.",
+      "groups": [
+        3,
+        2
+      ],
+      "depthMix": 0.45,
+      "mist": 0.12,
+      "timing": {
+        "clock": "editorial"
+      },
+      "transition": {
+        "type": "cut"
+      },
+      "move": {
+        "push": 0.05
+      }
+    }
+  ]
+}

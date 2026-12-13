@@ -13,8 +13,8 @@ LUFS = -14.0
 CEILING = -1.0
 # Tame speech peaks first: without this the true-peak ceiling caps the
 # loudness gain and the -14 LUFS target is unreachable.
-PRE = ('acompressor=threshold=-20dB:ratio=4:attack=5:release=100:knee=6,'
-       'alimiter=limit=0.80:attack=5:release=60,')
+PRE = ('acompressor=threshold=-35dB:ratio=20:attack=2:release=100:knee=6,'
+       'volume=9dB,alimiter=limit=0.60:attack=5:release=60,')
 
 
 def ffmpeg(*args, report=False):
@@ -55,7 +55,7 @@ def master(source, output, frames):
     # steer the loudnorm target until the decoded file passes the checks.
     target = -13.0
     for attempt in range(4):
-        effect = PRE + f'loudnorm=I={target}:TP=-1.3:LRA=11'
+        effect = PRE + f'loudnorm=I={target}:TP=-2.6:LRA=11'
         samples = round(RATE * frames / FPS)
         effect += f',aresample={RATE},apad=whole_len={samples},atrim=end_sample={samples}'
         ffmpeg('-i', str(source), '-map', '0:a:0', '-vn', '-af', effect,

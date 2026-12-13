@@ -1,0 +1,23 @@
+On Halloween weekend, Roblox went dark.
+Millions tapped join and nothing happened.
+The portal stayed shut for three days.
+Some blamed a food promotion.
+Roblox said that rumor was false.
+No promotion caused this outage.
+No crowd surge caused it either.
+Deep inside, the core system slowed.
+Services could not find each other.
+So games could not start at all.
+Engineers worked through the night.
+They found a tiny bug under load.
+Early fixes failed too.
+Saturday, the hidden cause surfaced.
+Still, nobody rushed the restart.
+Sunday, players returned in small waves.
+One wave at a time, checks passed.
+Then Roblox opened everywhere again.
+Seventy three hours had passed.
+No player accounts were lost.
+No outsider broke in either.
+The blocky world lit up again.
+And the queue finally cheered.
