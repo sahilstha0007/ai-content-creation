@@ -14,6 +14,7 @@ import * as machines from './machines.js';
 import {registry,makeStage} from './registry.js';
 import '../optics.js';
 import * as clinic from './clinic.js';
+import * as digestive from './digestive.js';
 const W=1080,H=1920,film=window.STORY;
 const gl=new T.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,preserveDrawingBuffer:true});
 gl.setSize(W,H,false);
@@ -30,7 +31,7 @@ for(const [stop,col] of [[0,'#42749c'],[.28,'#84b4cd'],[.47,'#f2d4b8'],[.58,'#b4
 sky.fillStyle=dawn;sky.fillRect(0,0,W,H);
 const horizon=new T.CanvasTexture(sky.canvas);
 horizon.colorSpace=T.SRGBColorSpace;
-const owners=registry([coast,crew,machines,clinic]);
+const owners=registry([coast,crew,machines,clinic,digestive]);
 function make(){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(52,W/H,.035,550);
  scene.background=horizon;scene.environment=env;
