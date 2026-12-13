@@ -1,0 +1,27 @@
+name: Long Way Down edit
+
+# Cuts the Flow keyframes to the narration: camera moves, captions, mux.
+# Needs episodes/long-way-down/stills/s01..s08.jpg plus voice.wav + timeline.json.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Edit
+        run: python scripts/edit_long_way_down.py episodes/long-way-down out/long-way-down.mp4
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: long-way-down
+          path: out/long-way-down.mp4
+          retention-days: 14
