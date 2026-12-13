@@ -1,0 +1,21 @@
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+import puppeteer from 'puppeteer-core';
+const ROOT=path.resolve('.');
+const server=http.createServer((req,res)=>{const p=decodeURIComponent(new URL(req.url,'http://l').pathname);const f=path.join(ROOT,p==='/'?'index.html':p);if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end();}res.writeHead(200,{'Content-Type':path.extname(f)==='.html'?'text/html':'text/javascript'});fs.createReadStream(f).pipe(res);});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser=await puppeteer.launch({executablePath:process.env.CHROME_PATH,headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const page=await browser.newPage(); await page.setViewport({width:1080,height:1920});
+await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
+await page.waitForFunction('window.REEL&&window.REEL.ready');
+const r=await page.evaluate(()=>{
+  const THREE=window.__THREE;
+  window.REEL.renderFrame(1050);
+  const cam=window.__cam, cap=window.__dbg.CAP, scene=window.__scene;
+  const dir=cap.position.clone().sub(cam.position).normalize();
+  const rc=new THREE.Raycaster(cam.position.clone(), dir, 0, 200);
+  rc.far=200;
+  const list=[]; scene.traverse(o=>{if(o.isMesh&&o.visible&&o.geometry) list.push(o);}); const hits=rc.intersectObjects(list, false).slice(0,8);
+  return {hits:hits.map(h=>({d:+h.distance.toFixed(2), t:h.object.geometry?.type, n:h.object.material?.color?.getHexString?.(), parent:h.object.parent?.type}))};
+});
+console.log(JSON.stringify(r,null,1));
+await browser.close(); server.close(); process.exit(0);

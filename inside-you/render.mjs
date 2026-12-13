@@ -89,11 +89,13 @@ const outDir = path.join(ROOT, 'out');
 fs.mkdirSync(outDir, { recursive: true });
 
 if (still !== null) {
-  const i = Number(still);
-  await page.evaluate(idx => window.REEL.renderFrame(idx), i);
-  const dest = path.join(outDir, `frame-${String(i).padStart(5, '0')}.png`);
-  await page.screenshot({ path: dest, type: 'png', clip: { x: 0, y: 0, width: W, height: H } });
-  console.log('saved', dest);
+  const list = String(still).split(',').map(Number);
+  for (const i of list) {
+    await page.evaluate(idx => window.REEL.renderFrame(idx), i);
+    const dest = path.join(outDir, `frame-${String(i).padStart(5, '0')}.png`);
+    await page.screenshot({ path: dest, type: 'png', clip: { x: 0, y: 0, width: W, height: H } });
+    console.log('saved', dest);
+  }
   await browser.close(); server.close();
   process.exit(0);
 }

@@ -5,3 +5,5 @@ __pycache__/
 .claude/
 episodes/*/build/
 episodes/*/out/
+inside-you*/frames/
+inside-you*/out/

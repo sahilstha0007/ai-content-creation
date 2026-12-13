@@ -1,0 +1,201 @@
+{
+  "title": "The umbrella that picked Momo",
+  "subject": "blocks",
+  "tail": 0.6,
+  "blocks": [
+    {
+      "id": "town",
+      "type": "toytown"
+    }
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "at": 0,
+      "end": 2.8,
+      "scene": "town",
+      "view": "street",
+      "voice": "In this town, umbrellas fall from the sky.",
+      "depthMix": 0.5,
+      "mist": 0.02,
+      "move": {
+        "launch": true
+      },
+      "transition": {
+        "type": "cut"
+      }
+    },
+    {
+      "id": 2,
+      "at": 2.8,
+      "end": 4.8,
+      "scene": "town",
+      "view": "street",
+      "voice": "Red. Blue. Green.",
+      "depthMix": 0.42,
+      "mist": 0.02,
+      "move": {
+        "push": 0.05
+      },
+      "transition": {
+        "type": "whip",
+        "out": 0.15,
+        "in": -0.16
+      }
+    },
+    {
+      "id": 3,
+      "at": 4.8,
+      "end": 7.2,
+      "scene": "town",
+      "view": "momo",
+      "voice": "Every umbrella picks a child.",
+      "depthMix": 0.45,
+      "mist": 0.02,
+      "move": {
+        "track": 0.06
+      },
+      "transition": {
+        "type": "match"
+      }
+    },
+    {
+      "id": 4,
+      "at": 7.2,
+      "end": 9.6,
+      "scene": "town",
+      "view": "momo",
+      "voice": "Momo waits by the puddle.",
+      "depthMix": 0.14,
+      "mist": 0.02,
+      "move": {
+        "push": 0.06
+      },
+      "transition": {
+        "type": "push",
+        "push": 0.18
+      }
+    },
+    {
+      "id": 5,
+      "at": 9.6,
+      "end": 11.6,
+      "scene": "town",
+      "view": "momo",
+      "voice": "No umbrella comes.",
+      "depthMix": 0.12,
+      "mist": 0.02,
+      "move": {
+        "push": 0.04
+      },
+      "transition": {
+        "type": "match"
+      }
+    },
+    {
+      "id": 6,
+      "at": 11.6,
+      "end": 14.6,
+      "scene": "town",
+      "view": "catch",
+      "voice": "Then a little yellow one lands in her hands.",
+      "depthMix": 0.12,
+      "mist": 0.02,
+      "move": {
+        "crane": [
+          0,
+          0.05
+        ]
+      },
+      "transition": {
+        "type": "swap",
+        "radius": 0.13
+      }
+    },
+    {
+      "id": 7,
+      "at": 14.6,
+      "end": 16.8,
+      "scene": "town",
+      "view": "catch",
+      "voice": "It is small. Too small.",
+      "depthMix": 0.1,
+      "mist": 0.02,
+      "move": {
+        "push": 0.05
+      },
+      "transition": {
+        "type": "match"
+      }
+    },
+    {
+      "id": 8,
+      "at": 16.8,
+      "end": 19.4,
+      "scene": "town",
+      "view": "lift",
+      "voice": "But it grows, and it lifts her up.",
+      "state": {
+        "rise": 0.45
+      },
+      "depthMix": 0.4,
+      "mist": 0.02,
+      "move": {
+        "crane": [
+          0,
+          0.04
+        ]
+      },
+      "transition": {
+        "type": "whip",
+        "out": -0.15,
+        "in": 0.16
+      }
+    },
+    {
+      "id": 9,
+      "at": 19.4,
+      "end": 22.0,
+      "scene": "town",
+      "view": "sky",
+      "voice": "Up past the chimneys, up past the clouds.",
+      "state": {
+        "rise": 1
+      },
+      "depthMix": 0.55,
+      "mist": 0.02,
+      "move": {
+        "orbit": [
+          0.14,
+          0
+        ],
+        "push": -0.06
+      },
+      "transition": {
+        "type": "push",
+        "push": 0.16
+      }
+    },
+    {
+      "id": 10,
+      "at": 22.0,
+      "end": 25.2,
+      "scene": "town",
+      "view": "street",
+      "voice": "In this town, umbrellas fall. One of them is yours.",
+      "depthMix": 0.45,
+      "mist": 0.02,
+      "move": {
+        "push": -0.14,
+        "orbit": [
+          -0.1,
+          0
+        ]
+      },
+      "transition": {
+        "type": "push",
+        "push": -0.12
+      }
+    }
+  ]
+}

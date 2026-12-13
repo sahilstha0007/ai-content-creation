@@ -1,0 +1,143 @@
+name: Inside You variants
+
+# Cloud verification for scene variants. Renders sample stills (or a full video)
+# for one variant directory, entirely on GitHub Actions.
+#
+#   variant: inside-you | inside-you-a | inside-you-b | inside-you-c
+#   mode:    stills (7 frames, ~1 min) | video (2160 frames, ~25 min)
+#
+# No voice job: narration already exists and does not change with visuals.
+
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: 'variant directory'
+        type: choice
+        options: [inside-you, inside-you-a, inside-you-b, inside-you-c]
+        default: inside-you-a
+      mode:
+        description: 'stills or full video'
+        type: choice
+        options: [stills, video]
+        default: stills
+      frames:
+        description: 'frame list for stills mode'
+        default: '72,340,700,1050,1300,1700,2050'
+
+concurrency:
+  group: variant-${{ inputs.variant }}-${{ inputs.mode }}
+  cancel-in-progress: true
+
+jobs:
+  stills:
+    if: inputs.mode == 'stills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ${{ inputs.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: ${{ inputs.variant }}/package-lock.json
+      - run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser env
+        run: |
+          echo "CHROME_PATH=$(node -e 'const{chromium}=require("playwright-core");console.log(chromium.executablePath())')" >> "$GITHUB_ENV"
+          echo "CHROME_ARGS=--no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader" >> "$GITHUB_ENV"
+      - name: Render sample frames
+        run: node render.mjs --still "${{ inputs.frames }}"
+      - name: Frame health check
+        run: bash ../scripts/framecheck.sh out | tee health.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills-${{ inputs.variant }}
+          path: |
+            ${{ inputs.variant }}/out/
+            ${{ inputs.variant }}/health.txt
+          retention-days: 7
+
+  video:
+    if: inputs.mode == 'video'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    defaults:
+      run:
+        working-directory: ${{ inputs.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: ${{ inputs.variant }}/package-lock.json
+      - run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser env
+        run: |
+          echo "CHROME_PATH=$(node -e 'const{chromium}=require("playwright-core");console.log(chromium.executablePath())')" >> "$GITHUB_ENV"
+          echo "CHROME_ARGS=--no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader" >> "$GITHUB_ENV"
+      - name: Render shard ${{ matrix.shard }}/4
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: node render.mjs --from $(( (SHARD-1)*540 )) --to $(( SHARD*540 ))
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.variant }}-frames-${{ matrix.shard }}
+          path: ${{ inputs.variant }}/frames/
+          retention-days: 7
+
+  encode:
+    needs: video
+    if: inputs.mode == 'video'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ inputs.variant }}-frames-*
+          merge-multiple: true
+          path: ${{ inputs.variant }}/frames
+      - uses: actions/download-artifact@v4
+        with:
+          name: inside-you-audio
+          path: ${{ inputs.variant }}
+          # audio artifact may not exist; optional
+        continue-on-error: true
+      - name: Encode
+        working-directory: ${{ inputs.variant }}
+        run: |
+          set -euo pipefail
+          test -f audio.wav || echo "::warning::no audio.wav, silent video"
+          n=$(ls frames | wc -l); echo "frames: $n"
+          test "$n" -eq 2160 || { echo "::error::expected 2160 frames"; exit 1; }
+          if [ -f audio.wav ]; then
+            ffmpeg -y -loglevel error -framerate 24 -i frames/f%05d.png -i audio.wav \
+              -c:v libx264 -pix_fmt yuv420p -crf 18 -preset slow \
+              -c:a aac -b:a 192k -shortest -movflags +faststart ../${{ inputs.variant }}.mp4
+          else
+            ffmpeg -y -loglevel error -framerate 24 -i frames/f%05d.png \
+              -c:v libx264 -pix_fmt yuv420p -crf 18 -preset slow \
+              -movflags +faststart ../${{ inputs.variant }}.mp4
+          fi
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=codec_name,width,height -of default=nw=1 ../${{ inputs.variant }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.variant }}
+          path: ${{ inputs.variant }}.mp4
+          retention-days: 30
