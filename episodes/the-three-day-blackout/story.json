@@ -185,7 +185,7 @@
         3,
         3
       ],
-      "depthMix": 0.2,
+      "depthMix": 0.85,
       "mist": 0.05,
       "timing": {
         "clock": "editorial"
@@ -236,7 +236,7 @@
         2,
         2
       ],
-      "depthMix": 0.18,
+      "depthMix": 0.85,
       "mist": 0.05,
       "timing": {
         "clock": "editorial"
@@ -262,7 +262,7 @@
         3,
         2
       ],
-      "depthMix": 0.25,
+      "depthMix": 0.85,
       "mist": 0.05,
       "timing": {
         "clock": "editorial"
@@ -286,7 +286,7 @@
         2,
         2
       ],
-      "depthMix": 0.2,
+      "depthMix": 0.85,
       "mist": 0.05,
       "timing": {
         "clock": "editorial"
@@ -309,7 +309,7 @@
         2,
         2
       ],
-      "depthMix": 0.3,
+      "depthMix": 0.85,
       "mist": 0.05,
       "timing": {
         "clock": "editorial"
@@ -332,7 +332,7 @@
         3,
         2
       ],
-      "depthMix": 0.2,
+      "depthMix": 0.85,
       "mist": 0.05,
       "timing": {
         "clock": "editorial"
@@ -472,7 +472,7 @@
         3,
         2
       ],
-      "depthMix": 0.2,
+      "depthMix": 0.85,
       "mist": 0.05,
       "timing": {
         "clock": "editorial"

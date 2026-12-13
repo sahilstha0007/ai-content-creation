@@ -211,10 +211,10 @@ function buildServerRoom(r) {
     racks.push({ lights, phase: r() * 10 });
   }
   // central console desk with big screen (plain glowing panel, no text/logo)
-  const desk = box(4.5, 1.0, 1.4, 0x1f2733, 0.6); desk.position.set(0, 0.5, -1); g.add(desk);
+  const desk = box(4.5, 1.0, 1.4, 0x1f2733, 0.6); desk.position.set(4.4, 0.5, -2.6); desk.rotation.y = -0.25; g.add(desk);
   const screenMat = new T.MeshBasicMaterial({ color: 0x1a3a4a, toneMapped: false });
-  const screen = mesh(new T.BoxGeometry(3.6, 2.0, 0.12), screenMat);
-  screen.position.set(0, 2.4, -1.4); screen.rotation.x = -0.15; g.add(screen);
+  const screen = mesh(new T.BoxGeometry(2.8, 1.5, 0.12), screenMat);
+  screen.position.set(4.4, 2.3, -3.0); screen.rotation.set(-0.12, -0.25, 0); g.add(screen);
   return { g, racks, screenMat };
 }
 
@@ -350,7 +350,7 @@ export function createBlock(THREE, root, spec) {
       hero.armL.rotation.x = -0.6;
       const p2 = showPlayer(1, -1.4, 1.4, Math.PI); posePlayer(p2, t, { mood: 'sad', phase: 1, slump: 1 });
       const p3 = showPlayer(2, 1.4, 1.6, Math.PI); posePlayer(p3, t, { mood: 'sleepy', phase: 2, slump: 1 });
-      return { keyTarget: [0, 1.6, -1], background: daySky, fog: 0xcfe6f2, focus: aim(camera, [0.8, 2.2, 4.2], [0, 1.5, -1], 40), span: 4.2 };
+      return { keyTarget: [0, 1.6, -1], background: daySky, fog: 0xcfe6f2, focus: aim(camera, [1.2, 2.4, 5.6], [0, 1.5, -1], 42), span: 5.5 };
     }
 
     if (view === 'portal') {
@@ -373,13 +373,13 @@ export function createBlock(THREE, root, spec) {
         for (const lm of rack.lights) lm.color.setHex(failed ? (flick ? 0xe74c3c : 0x7b241c) : 0x2ecc71);
       }
       server.screenMat.color.setHex(failed ? 0x6e1423 : 0x1a3a4a);
-      engineer.g.visible = true; engineer.g.position.set(0, 0, 1.8); engineer.g.rotation.y = Math.PI;
+      engineer.g.visible = true; engineer.g.position.set(-0.6, 0, 1.2); engineer.g.rotation.y = 0.45;
       posePlayer(engineer, t, { mood: failed ? 'wow' : 'happy', armLift: -0.8 });
       engineer.armL.rotation.x = -1.1; engineer.armR.rotation.x = -1.3 + Math.sin(t * 2) * 0.2;
       if (!failed) { engineer.armL.rotation.x = -0.7; engineer.armR.rotation.x = -0.9; }
-      const e2 = showPlayer(1, -2.6, 0.8, Math.PI - 0.4); posePlayer(e2, t, { mood: failed ? 'sad' : 'happy', slump: 0 });
-      const e3 = showPlayer(2, 2.6, 0.8, Math.PI + 0.4); posePlayer(e3, t, { mood: failed ? 'sad' : 'happy' });
-      return { keyTarget: [0, 2.2, -3], background: 0x1c2530, fog: 0x2a3644, focus: aim(camera, [0.6, 2.6, 5.5], [0, 2.0, -2], 44), span: 7.0 };
+      const e2 = showPlayer(1, -3.0, 0.6, Math.PI - 0.5); posePlayer(e2, t, { mood: failed ? 'sad' : 'happy', slump: 0 });
+      const e3 = showPlayer(2, 2.8, 0.6, Math.PI + 0.5); posePlayer(e3, t, { mood: failed ? 'sad' : 'happy' });
+      return { keyTarget: [0, 1.9, -2], background: 0x1c2530, fog: 0x2a3644, focus: aim(camera, [2.6, 3.2, 8.8], [0, 1.9, -2.5], 46), span: 9.0 };
     }
 
     if (view === 'fix') {
@@ -390,13 +390,13 @@ export function createBlock(THREE, root, spec) {
         for (const lm of rack.lights) lm.color.setHex(failed ? (on ? 0xe74c3c : 0x7b241c) : (on ? 0x2ecc71 : 0x27ae60));
       }
       server.screenMat.color.setHex(failed ? 0x6e1423 : 0x145a3a);
-      engineer.g.visible = true; engineer.g.position.set(-0.8, 0, 0.6); engineer.g.rotation.y = Math.PI + 0.5;
+      engineer.g.visible = true; engineer.g.position.set(-1.2, 0, 0.8); engineer.g.rotation.y = 0.5;
       posePlayer(engineer, t, { mood: failed ? 'sad' : 'happy', armLift: -1.2 });
       engineer.armR.rotation.x = -1.6; engineer.armL.rotation.x = -0.7;
       if (failed) { engineer.armR.rotation.x = -0.4; }
-      const e2 = showPlayer(3, 1.6, 1.0, Math.PI); posePlayer(e2, t, { mood: failed ? 'sad' : 'happy', slump: failed ? 1 : 0, armsUp: !failed && u > 0.6 });
-      engineer.g.rotation.y = Math.PI + 0.5 - seg(u, 0, 1) * 1.0;
-      return { keyTarget: [0, 2.0, -2], background: 0x1c2530, fog: 0x2a3644, focus: aim(camera, [1.4, 2.4, 4.8], [0, 1.8, -1.5], 42), span: 6.0 };
+      const e2 = showPlayer(3, 1.4, 1.0, -0.35); posePlayer(e2, t, { mood: failed ? 'sad' : 'happy', slump: failed ? 1 : 0, armsUp: !failed && u > 0.6 });
+      engineer.g.rotation.y = 0.5 - seg(u, 0, 1) * 0.9;
+      return { keyTarget: [0, 1.8, -2], background: 0x1c2530, fog: 0x2a3644, focus: aim(camera, [3.0, 3.0, 8.2], [0, 1.8, -2], 44), span: 8.0 };
     }
 
     if (view === 'discover') {
@@ -407,13 +407,13 @@ export function createBlock(THREE, root, spec) {
         for (const lm of rack.lights) lm.color.setHex(point > 0.5 ? 0xe74c3c : (flick ? 0x2ecc71 : 0x1e8449));
       }
       server.screenMat.color.setHex(point > 0.5 ? 0x6e1423 : 0x1a3a4a);
-      engineer.g.visible = true; engineer.g.position.set(lerp(0, -1.5, point), 0, lerp(1.8, 0.2, point)); engineer.g.rotation.y = lerp(Math.PI, Math.PI + 1.0, point);
+      engineer.g.visible = true; engineer.g.position.set(lerp(-0.4, -1.6, point), 0, lerp(1.4, 0.2, point)); engineer.g.rotation.y = lerp(0.3, Math.PI - 0.7, point);
       posePlayer(engineer, t, { mood: point > 0.5 ? 'wow' : 'sad', walk: point > 0 && point < 1 ? 1 : 0 });
       engineer.armR.rotation.x = lerp(-0.5, -1.7, point) + Math.sin(t * 3) * 0.08;
       engineer.armL.rotation.x = lerp(-0.2, -0.6, point);
-      const e2 = showPlayer(1, -2.6, 0.8, Math.PI - 0.4); posePlayer(e2, t, { mood: point > 0.5 ? 'wow' : 'sad' });
-      const e3 = showPlayer(2, 2.2, 0.8, Math.PI + 0.3); posePlayer(e3, t, { mood: 'sad' });
-      return { keyTarget: [0, 2.2, -3], background: 0x1c2530, fog: 0x2a3644, focus: aim(camera, [0.6, 2.6, 5.5], [0, 2.0, -2], 44), span: 7.0 };
+      const e2 = showPlayer(1, -3.0, 0.6, Math.PI - 0.5); posePlayer(e2, t, { mood: point > 0.5 ? 'wow' : 'sad' });
+      const e3 = showPlayer(2, 2.6, 0.6, Math.PI + 0.4); posePlayer(e3, t, { mood: 'sad' });
+      return { keyTarget: [0, 1.9, -2], background: 0x1c2530, fog: 0x2a3644, focus: aim(camera, [2.4, 3.1, 8.6], [-0.3, 1.9, -2.2], 45), span: 8.5 };
     }
 
     if (view === 'return') {
@@ -429,7 +429,7 @@ export function createBlock(THREE, root, spec) {
         posePlayer(p, t, { mood: 'happy', walk: stepIn > 0 && stepIn < 1 ? 1 : 0, phase: i });
         if (stepIn >= 1) p.g.visible = false;
       }
-      return { keyTarget: [0, 1.8, -2], background: daySky, fog: 0xcfe6f2, focus: aim(camera, [1.0, 2.3, 5.2], [0, 1.5, -2], 44), span: 5.2 };
+      return { keyTarget: [0, 1.8, -2], background: daySky, fog: 0xcfe6f2, focus: aim(camera, [1.4, 2.6, 6.8], [0, 1.6, -2], 46), span: 7.0 };
     }
 
     // celebrate
