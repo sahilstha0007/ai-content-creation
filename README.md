@@ -68,11 +68,11 @@ git add .
 git commit -m "3d video pipelines"
 # create the repo (web UI or: gh repo create ai-content-creation --public --source .),
 # then:
-git remote add origin git@github.com:YOUR_USER/ai-content-creation.git
+git remote add origin git@github.com:sahilstha0007/ai-content-creation.git
 git push -u origin main
 ```
 
-Replace `YOUR_USER` in the notebook clone cells afterwards.
+Replace `sahilstha0007` in the notebook clone cells afterwards.
 
 ## Cloud options (short version)
 

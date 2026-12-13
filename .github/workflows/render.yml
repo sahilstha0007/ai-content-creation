@@ -28,6 +28,8 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install numpy
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Render clip
         run: |
           python3 scripts/render_neon_tunnel.py output/neon-tunnel.mp4 \
