@@ -9,7 +9,7 @@ Two kits live in `kits/`, both driven by a headless browser (WebGL 2 / SwiftShad
 | Kit | What it makes | Entry point |
 |---|---|---|
 | `kits/astra-edits` | Royalty-style 3D film and clip remixes, 1080×1920@60 | `node render.mjs`, `node remix.mjs ./clips` |
-| `kits/3d-science-shorts` | Narrated 3D explainers (Kokoro voice, captions), 1080×1920@30 | `python scripts/render.py EP frames` → `encode.py` |
+| `3d-science-shorts` | Narrated 3D explainers (Kokoro voice, captions), 1080×1920@30 | `python scripts/render.py EP frames` → `encode.py` |
 
 ## Render in the cloud
 
@@ -37,7 +37,7 @@ if `/tmp` is cleared.
 ```
 ai content creation/
 ├── kits/astra-edits/        # new 3D film + remix kit
-├── kits/3d-science-shorts/  # narrated explainer kit
+├── 3d-science-shorts/       # narrated explainer kit
 ├── episodes/demo/           # working copy of the turtle example
 ├── notebooks/               # Colab
 ├── workflows/               # (kept) YAML drafts; live ones are in .github/workflows
