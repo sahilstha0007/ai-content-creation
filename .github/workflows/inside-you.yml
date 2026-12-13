@@ -37,7 +37,9 @@ jobs:
           key: kokoro-v1
 
       - name: Install voice deps
-        run: pip install kokoro-onnx soundfile imageio-ffmpeg numpy
+        run: |
+          pip install kokoro-onnx soundfile imageio-ffmpeg numpy
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Download Kokoro models
         run: |
@@ -121,6 +123,9 @@ jobs:
           pattern: inside-you-frames-*
           merge-multiple: true
           path: inside-you/frames
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Encode
         run: |
