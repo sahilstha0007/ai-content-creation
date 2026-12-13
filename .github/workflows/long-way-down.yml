@@ -1,0 +1,29 @@
+name: Long Way Down reel
+
+# Renders the Long Way Down episode as a stylized vertical reel: procedural
+# scenes per organ, captions, narration muxed in. CPU only.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          pip install numpy
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Render reel
+        run: python scripts/render_long_way_down.py episodes/long-way-down out/reel.mp4
+      - name: Upload reel
+        uses: actions/upload-artifact@v4
+        with:
+          name: long-way-down-reel
+          path: out/reel.mp4
+          retention-days: 14

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "bo1",
+    "speaker": "Bo",
+    "start": 1.5,
+    "end": 4.551,
+    "text": "One bite. That's all it takes to start a thirty-foot journey."
+  },
+  {
+    "id": "bo2",
+    "speaker": "Bo",
+    "start": 5.351,
+    "end": 11.239,
+    "text": "Chew, swallow, and hold on. This tube's got muscles that squeeze me along. No gravity required."
+  },
+  {
+    "id": "acid",
+    "speaker": "Mr. Acid",
+    "start": 12.039,
+    "end": 17.159,
+    "text": "pH two, baby. I could dissolve a razor blade. And I do, sometimes."
+  },
+  {
+    "id": "bo3",
+    "speaker": "Bo",
+    "start": 17.409,
+    "end": 18.817,
+    "text": "That's... comforting."
+  },
+  {
+    "id": "villy",
+    "speaker": "Villy",
+    "start": 19.617,
+    "end": 25.078,
+    "text": "Nutrieeents! Mine, mine, mine. Every bit of this gets grabbed and shipped to your blood."
+  },
+  {
+    "id": "bile",
+    "speaker": "Bile",
+    "start": 25.878,
+    "end": 30.358,
+    "text": "Fats? I break 'em up. Call it emulsification. The liver's the real boss, though."
+  },
+  {
+    "id": "gus",
+    "speaker": "Gus",
+    "start": 31.158,
+    "end": 36.171,
+    "text": "Water, back to the body. And me and my buddies? We help out. Rent-free, though."
+  },
+  {
+    "id": "bo4",
+    "speaker": "Bo",
+    "start": 37.171,
+    "end": 40.563,
+    "text": "Mouth to exit. Nine meters. Respect the pipeline."
+  }
+]
