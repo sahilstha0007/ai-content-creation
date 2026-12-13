@@ -1,0 +1,988 @@
+{
+  "engine": "Kokoro",
+  "voice": "am_michael",
+  "speed": 0.96,
+  "shots": [
+    {
+      "at": 0.0,
+      "end": 2.055,
+      "words": [
+        {
+          "w": "Etna",
+          "s": 0.0,
+          "e": 0.42,
+          "estimated": true
+        },
+        {
+          "w": "split",
+          "s": 0.42,
+          "e": 0.62,
+          "estimated": false
+        },
+        {
+          "w": "open",
+          "s": 0.62,
+          "e": 0.94,
+          "estimated": false
+        },
+        {
+          "w": "above",
+          "s": 0.94,
+          "e": 1.3,
+          "estimated": false
+        },
+        {
+          "w": "Sicily.",
+          "s": 1.3,
+          "e": 1.705,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 2.055,
+      "end": 4.395,
+      "words": [
+        {
+          "w": "and",
+          "s": 2.055,
+          "e": 2.335,
+          "estimated": false
+        },
+        {
+          "w": "lava",
+          "s": 2.335,
+          "e": 2.6107916666666666,
+          "estimated": false
+        },
+        {
+          "w": "crawled",
+          "s": 2.6107916666666666,
+          "e": 3.0520833333333335,
+          "estimated": true
+        },
+        {
+          "w": "toward",
+          "s": 3.0520833333333335,
+          "e": 3.4382083333333333,
+          "estimated": true
+        },
+        {
+          "w": "Zafferana.",
+          "s": 3.4382083333333333,
+          "e": 4.045,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "at": 4.395,
+      "end": 7.145,
+      "words": [
+        {
+          "w": "Nine",
+          "s": 4.395,
+          "e": 4.645,
+          "estimated": true
+        },
+        {
+          "w": "kilometres",
+          "s": 4.645,
+          "e": 5.195,
+          "estimated": true
+        },
+        {
+          "w": "separated",
+          "s": 5.195,
+          "e": 5.855,
+          "estimated": false
+        },
+        {
+          "w": "vent",
+          "s": 5.855,
+          "e": 6.235,
+          "estimated": false
+        },
+        {
+          "w": "and",
+          "s": 6.235,
+          "e": 6.555,
+          "estimated": false
+        },
+        {
+          "w": "town.",
+          "s": 6.555,
+          "e": 6.795,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 7.145,
+      "end": 9.13,
+      "words": [
+        {
+          "w": "So",
+          "s": 7.145,
+          "e": 7.525,
+          "estimated": false
+        },
+        {
+          "w": "crews",
+          "s": 7.525,
+          "e": 7.785,
+          "estimated": false
+        },
+        {
+          "w": "built",
+          "s": 7.785,
+          "e": 8.065,
+          "estimated": false
+        },
+        {
+          "w": "an",
+          "s": 8.065,
+          "e": 8.285,
+          "estimated": false
+        },
+        {
+          "w": "earth",
+          "s": 8.285,
+          "e": 8.545,
+          "estimated": false
+        },
+        {
+          "w": "wall.",
+          "s": 8.545,
+          "e": 8.78,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 9.13,
+      "end": 11.88,
+      "words": [
+        {
+          "w": "Bulldozers",
+          "s": 9.13,
+          "e": 9.89,
+          "estimated": false
+        },
+        {
+          "w": "piled",
+          "s": 9.89,
+          "e": 10.17,
+          "estimated": false
+        },
+        {
+          "w": "it",
+          "s": 10.178875,
+          "e": 10.323333333333334,
+          "estimated": true
+        },
+        {
+          "w": "twenty-one",
+          "s": 10.323333333333334,
+          "e": 10.852958333333333,
+          "estimated": true
+        },
+        {
+          "w": "metres",
+          "s": 10.852958333333333,
+          "e": 11.19,
+          "estimated": true
+        },
+        {
+          "w": "high.",
+          "s": 11.19,
+          "e": 11.53,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 11.88,
+      "end": 14.63,
+      "words": [
+        {
+          "w": "The",
+          "s": 11.88,
+          "e": 12.14,
+          "estimated": false
+        },
+        {
+          "w": "wall",
+          "s": 12.14,
+          "e": 12.4,
+          "estimated": false
+        },
+        {
+          "w": "stretched",
+          "s": 12.4,
+          "e": 12.72,
+          "estimated": false
+        },
+        {
+          "w": "two",
+          "s": 12.847625,
+          "e": 13.026666666666667,
+          "estimated": true
+        },
+        {
+          "w": "hundred",
+          "s": 13.026666666666667,
+          "e": 13.38475,
+          "estimated": true
+        },
+        {
+          "w": "thirty-four",
+          "s": 13.38475,
+          "e": 13.921916666666666,
+          "estimated": true
+        },
+        {
+          "w": "metres.",
+          "s": 13.921916666666666,
+          "e": 14.28,
+          "estimated": true
+        }
+      ]
+    },
+    {
+      "at": 14.63,
+      "end": 16.985,
+      "words": [
+        {
+          "w": "For",
+          "s": 14.63,
+          "e": 14.91,
+          "estimated": false
+        },
+        {
+          "w": "a",
+          "s": 14.91,
+          "e": 15.03,
+          "estimated": false
+        },
+        {
+          "w": "month,",
+          "s": 15.03,
+          "e": 15.45,
+          "estimated": false
+        },
+        {
+          "w": "lava",
+          "s": 15.53,
+          "e": 15.69,
+          "estimated": false
+        },
+        {
+          "w": "stopped",
+          "s": 15.69,
+          "e": 16.09,
+          "estimated": false
+        },
+        {
+          "w": "behind",
+          "s": 16.09,
+          "e": 16.41,
+          "estimated": false
+        },
+        {
+          "w": "it.",
+          "s": 16.41,
+          "e": 16.635,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 16.985,
+      "end": 19.045,
+      "words": [
+        {
+          "w": "In",
+          "s": 16.985,
+          "e": 17.285,
+          "estimated": false
+        },
+        {
+          "w": "March,",
+          "s": 17.285,
+          "e": 17.545,
+          "estimated": false
+        },
+        {
+          "w": "a",
+          "s": 17.805,
+          "e": 17.889208333333332,
+          "estimated": false
+        },
+        {
+          "w": "new",
+          "s": 17.889208333333332,
+          "e": 18.057625,
+          "estimated": true
+        },
+        {
+          "w": "lobe",
+          "s": 18.057625,
+          "e": 18.268166666666666,
+          "estimated": true
+        },
+        {
+          "w": "reached",
+          "s": 18.268166666666666,
+          "e": 18.605,
+          "estimated": true
+        },
+        {
+          "w": "it.",
+          "s": 18.605,
+          "e": 18.695,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 19.045,
+      "end": 21.295,
+      "words": [
+        {
+          "w": "By",
+          "s": 19.045,
+          "e": 19.365,
+          "estimated": false
+        },
+        {
+          "w": "April,",
+          "s": 19.365,
+          "e": 19.805,
+          "estimated": false
+        },
+        {
+          "w": "lava",
+          "s": 20.185,
+          "e": 20.31833333333333,
+          "estimated": false
+        },
+        {
+          "w": "topped",
+          "s": 20.31833333333333,
+          "e": 20.505,
+          "estimated": true
+        },
+        {
+          "w": "the",
+          "s": 20.505,
+          "e": 20.725,
+          "estimated": false
+        },
+        {
+          "w": "rim.",
+          "s": 20.725,
+          "e": 20.945,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 21.295,
+      "end": 23.435,
+      "words": [
+        {
+          "w": "Then",
+          "s": 21.295,
+          "e": 21.488333333333333,
+          "estimated": false
+        },
+        {
+          "w": "it",
+          "s": 21.488333333333333,
+          "e": 21.604333333333333,
+          "estimated": true
+        },
+        {
+          "w": "poured",
+          "s": 21.604333333333333,
+          "e": 21.875,
+          "estimated": true
+        },
+        {
+          "w": "over",
+          "s": 21.875,
+          "e": 22.255,
+          "estimated": false
+        },
+        {
+          "w": "and",
+          "s": 22.255,
+          "e": 22.435,
+          "estimated": false
+        },
+        {
+          "w": "kept",
+          "s": 22.435,
+          "e": 22.675,
+          "estimated": false
+        },
+        {
+          "w": "going.",
+          "s": 22.675,
+          "e": 23.085,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 23.435,
+      "end": 25.27,
+      "words": [
+        {
+          "w": "Three",
+          "s": 23.435,
+          "e": 23.715,
+          "estimated": false
+        },
+        {
+          "w": "more",
+          "s": 23.715,
+          "e": 23.955,
+          "estimated": false
+        },
+        {
+          "w": "barriers",
+          "s": 23.955,
+          "e": 24.255,
+          "estimated": false
+        },
+        {
+          "w": "failed",
+          "s": 24.255,
+          "e": 24.575,
+          "estimated": false
+        },
+        {
+          "w": "too.",
+          "s": 24.575,
+          "e": 24.92,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 25.27,
+      "end": 27.415,
+      "words": [
+        {
+          "w": "A",
+          "s": 25.27,
+          "e": 25.39,
+          "estimated": false
+        },
+        {
+          "w": "kilometre",
+          "s": 25.39,
+          "e": 25.99,
+          "estimated": true
+        },
+        {
+          "w": "was",
+          "s": 25.99,
+          "e": 26.23,
+          "estimated": false
+        },
+        {
+          "w": "covered",
+          "s": 26.23,
+          "e": 26.45,
+          "estimated": false
+        },
+        {
+          "w": "in",
+          "s": 26.45,
+          "e": 26.69,
+          "estimated": false
+        },
+        {
+          "w": "days.",
+          "s": 26.69,
+          "e": 27.065,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 27.415,
+      "end": 29.65,
+      "words": [
+        {
+          "w": "Zafferana",
+          "s": 27.415,
+          "e": 28.155,
+          "estimated": true
+        },
+        {
+          "w": "prepared",
+          "s": 28.155,
+          "e": 28.515,
+          "estimated": false
+        },
+        {
+          "w": "to",
+          "s": 28.515,
+          "e": 28.775,
+          "estimated": false
+        },
+        {
+          "w": "evacuate.",
+          "s": 28.775,
+          "e": 29.3,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 29.65,
+      "end": 31.76,
+      "words": [
+        {
+          "w": "So",
+          "s": 29.65,
+          "e": 29.97,
+          "estimated": false
+        },
+        {
+          "w": "crews",
+          "s": 29.97,
+          "e": 30.25,
+          "estimated": false
+        },
+        {
+          "w": "tried",
+          "s": 30.287125,
+          "e": 30.604291666666665,
+          "estimated": true
+        },
+        {
+          "w": "a",
+          "s": 30.604291666666665,
+          "e": 30.71,
+          "estimated": true
+        },
+        {
+          "w": "bolder",
+          "s": 30.71,
+          "e": 31.19,
+          "estimated": false
+        },
+        {
+          "w": "plan.",
+          "s": 31.19,
+          "e": 31.41,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 31.76,
+      "end": 33.925,
+      "words": [
+        {
+          "w": "They",
+          "s": 31.76,
+          "e": 32.02,
+          "estimated": false
+        },
+        {
+          "w": "dug",
+          "s": 32.02,
+          "e": 32.18,
+          "estimated": false
+        },
+        {
+          "w": "a",
+          "s": 32.18,
+          "e": 32.42,
+          "estimated": false
+        },
+        {
+          "w": "channel",
+          "s": 32.42,
+          "e": 32.72,
+          "estimated": false
+        },
+        {
+          "w": "away",
+          "s": 32.72,
+          "e": 33.0,
+          "estimated": false
+        },
+        {
+          "w": "from",
+          "s": 33.0,
+          "e": 33.22,
+          "estimated": false
+        },
+        {
+          "w": "town.",
+          "s": 33.22,
+          "e": 33.575,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 33.925,
+      "end": 36.115,
+      "words": [
+        {
+          "w": "Then",
+          "s": 33.925,
+          "e": 34.205,
+          "estimated": false
+        },
+        {
+          "w": "explosives",
+          "s": 34.205,
+          "e": 34.705,
+          "estimated": false
+        },
+        {
+          "w": "blasted",
+          "s": 34.705,
+          "e": 35.185,
+          "estimated": false
+        },
+        {
+          "w": "the",
+          "s": 35.185,
+          "e": 35.505,
+          "estimated": false
+        },
+        {
+          "w": "channel.",
+          "s": 35.505,
+          "e": 35.765,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 36.115,
+      "end": 38.265,
+      "words": [
+        {
+          "w": "Two-thirds",
+          "s": 36.115,
+          "e": 36.775,
+          "estimated": true
+        },
+        {
+          "w": "turned",
+          "s": 36.775,
+          "e": 37.095,
+          "estimated": false
+        },
+        {
+          "w": "into",
+          "s": 37.095,
+          "e": 37.295,
+          "estimated": false
+        },
+        {
+          "w": "the",
+          "s": 37.295,
+          "e": 37.495,
+          "estimated": false
+        },
+        {
+          "w": "new",
+          "s": 37.495,
+          "e": 37.635,
+          "estimated": false
+        },
+        {
+          "w": "path.",
+          "s": 37.635,
+          "e": 37.915,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 38.265,
+      "end": 40.69,
+      "words": [
+        {
+          "w": "Crews",
+          "s": 38.265,
+          "e": 38.616416666666666,
+          "estimated": true
+        },
+        {
+          "w": "blocked",
+          "s": 38.616416666666666,
+          "e": 39.085,
+          "estimated": true
+        },
+        {
+          "w": "the",
+          "s": 39.085,
+          "e": 39.285,
+          "estimated": false
+        },
+        {
+          "w": "old",
+          "s": 39.285,
+          "e": 39.505,
+          "estimated": false
+        },
+        {
+          "w": "channel",
+          "s": 39.505,
+          "e": 39.785,
+          "estimated": false
+        },
+        {
+          "w": "with",
+          "s": 39.785,
+          "e": 40.065,
+          "estimated": false
+        },
+        {
+          "w": "rock.",
+          "s": 40.065,
+          "e": 40.34,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 40.69,
+      "end": 42.93,
+      "words": [
+        {
+          "w": "Starved",
+          "s": 40.69,
+          "e": 41.13,
+          "estimated": false
+        },
+        {
+          "w": "of",
+          "s": 41.13,
+          "e": 41.43,
+          "estimated": false
+        },
+        {
+          "w": "lava,",
+          "s": 41.43,
+          "e": 41.65,
+          "estimated": false
+        },
+        {
+          "w": "the",
+          "s": 41.93,
+          "e": 41.97,
+          "estimated": false
+        },
+        {
+          "w": "front",
+          "s": 41.97,
+          "e": 42.23,
+          "estimated": false
+        },
+        {
+          "w": "stopped.",
+          "s": 42.23,
+          "e": 42.58,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 42.93,
+      "end": 45.88,
+      "words": [
+        {
+          "w": "It",
+          "s": 42.93,
+          "e": 43.19,
+          "estimated": false
+        },
+        {
+          "w": "halted",
+          "s": 43.19,
+          "e": 43.53175,
+          "estimated": false
+        },
+        {
+          "w": "eight",
+          "s": 43.53175,
+          "e": 43.824708333333334,
+          "estimated": true
+        },
+        {
+          "w": "hundred",
+          "s": 43.824708333333334,
+          "e": 44.215291666666666,
+          "estimated": true
+        },
+        {
+          "w": "fifty",
+          "s": 44.215291666666666,
+          "e": 44.50825,
+          "estimated": true
+        },
+        {
+          "w": "metres",
+          "s": 44.50825,
+          "e": 44.85,
+          "estimated": true
+        },
+        {
+          "w": "from",
+          "s": 44.85,
+          "e": 45.17,
+          "estimated": false
+        },
+        {
+          "w": "town.",
+          "s": 45.17,
+          "e": 45.525,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 45.88,
+      "end": 47.945,
+      "words": [
+        {
+          "w": "By",
+          "s": 45.88,
+          "e": 46.16,
+          "estimated": false
+        },
+        {
+          "w": "June,",
+          "s": 46.16,
+          "e": 46.5,
+          "estimated": false
+        },
+        {
+          "w": "the",
+          "s": 46.7,
+          "e": 46.76,
+          "estimated": false
+        },
+        {
+          "w": "eruption",
+          "s": 46.76,
+          "e": 47.02,
+          "estimated": false
+        },
+        {
+          "w": "had",
+          "s": 47.02,
+          "e": 47.32,
+          "estimated": false
+        },
+        {
+          "w": "halved.",
+          "s": 47.32,
+          "e": 47.595,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 47.945,
+      "end": 50.895,
+      "words": [
+        {
+          "w": "Zafferana",
+          "s": 47.945,
+          "e": 48.705,
+          "estimated": true
+        },
+        {
+          "w": "stayed,",
+          "s": 48.705,
+          "e": 49.765,
+          "estimated": false
+        },
+        {
+          "w": "saved",
+          "s": 49.765,
+          "e": 49.99166666666667,
+          "estimated": false
+        },
+        {
+          "w": "by",
+          "s": 49.99166666666667,
+          "e": 50.105,
+          "estimated": true
+        },
+        {
+          "w": "diversion.",
+          "s": 50.105,
+          "e": 50.545,
+          "estimated": false
+        }
+      ]
+    },
+    {
+      "at": 50.895,
+      "end": 53.86,
+      "words": [
+        {
+          "w": "The",
+          "s": 50.895,
+          "e": 51.175,
+          "estimated": false
+        },
+        {
+          "w": "town",
+          "s": 51.175,
+          "e": 51.495,
+          "estimated": false
+        },
+        {
+          "w": "lived",
+          "s": 51.495,
+          "e": 51.895,
+          "estimated": false
+        },
+        {
+          "w": "below",
+          "s": 51.895,
+          "e": 52.275,
+          "estimated": false
+        },
+        {
+          "w": "the",
+          "s": 52.275,
+          "e": 52.775,
+          "estimated": false
+        },
+        {
+          "w": "breathing",
+          "s": 52.775,
+          "e": 52.795,
+          "estimated": false
+        },
+        {
+          "w": "mountain.",
+          "s": 52.795,
+          "e": 53.26,
+          "estimated": false
+        }
+      ]
+    }
+  ],
+  "duration": 53.86,
+  "wav_sha256": "1c5116e10c6a0c7043fcd0b1cbceff7dd06298901b4b287d8b9ecd12be7f4e86",
+  "story": "3f01a39a8c7429ee4971c7532699314d8df2520f05d98d207aa574cf4ec45a7f"
+}
