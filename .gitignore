@@ -7,3 +7,7 @@ episodes/*/build/
 episodes/*/out/
 inside-you*/frames/
 inside-you*/out/
+
+roblox-reel/frames/
+roblox-reel/qa_stills/
+roblox-reel/*.mp4

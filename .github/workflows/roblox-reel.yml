@@ -1,0 +1,86 @@
+name: Roblox reel render
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preview | full | still + still_frames'
+        default: preview
+      still_frames:
+        description: 'comma frames for mode=still, e.g. 15,200,600'
+        default: '15,200,600,1100,1300'
+  push:
+    paths:
+      - 'roblox-reel/**'
+      - '.github/workflows/roblox-reel.yml'
+
+concurrency:
+  group: roblox-reel-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: roblox-reel/package-lock.json
+
+      - name: Install ffmpeg (static, has libx264)
+        run: |
+          curl -fsSL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz -o /tmp/ff.tar.xz
+          tar -xJf /tmp/ff.tar.xz -C /tmp
+          sudo install -m 0755 /tmp/ffmpeg-*-static/ffmpeg /usr/local/bin/ffmpeg
+          sudo install -m 0755 /tmp/ffmpeg-*-static/ffprobe /usr/local/bin/ffprobe
+          ffmpeg -hide_banner -version | head -1
+
+      - name: Install deps + Chromium
+        working-directory: roblox-reel
+        run: |
+          npm ci
+          npx playwright@1.66.0 install --with-deps chromium
+
+      - name: Export browser env
+        working-directory: roblox-reel
+        run: |
+          CH=$(node -e 'const{chromium}=require("playwright-core");console.log(chromium.executablePath())')
+          echo "CHROME=$CH" >> "$GITHUB_ENV"
+          echo "CHROME_PATH=$CH" >> "$GITHUB_ENV"
+          echo "CHROME_ARGS=--no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader --enable-webgl --ignore-gpu-blocklist" >> "$GITHUB_ENV"
+
+      - name: Render
+        working-directory: roblox-reel
+        run: |
+          set -euo pipefail
+          FF=$(command -v ffmpeg); echo "FFMPEG=$FF" >> "$GITHUB_ENV"; export FFMPEG="$FF"
+          MODE="${{ inputs.mode }}"
+          if [ -z "$MODE" ]; then MODE=full; fi
+          case "$MODE" in
+            still) node render.mjs --stills "${{ inputs.still_frames }}" ;;
+            full)  node render.mjs ;;
+            *)     node render.mjs --stills "${{ inputs.still_frames }}" ;;
+          esac
+
+      - name: Probe outputs
+        working-directory: roblox-reel
+        run: |
+          shopt -s nullglob
+          for f in *.mp4 qa_stills/*.png frames/*.png; do
+            [ "$f" = "frames" ] && continue
+            echo "== $f"; ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height -of default=nw=1 "$f" 2>/dev/null || ls -lh "$f" || true
+          done
+          ls -lh *.mp4 qa_stills/ 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roblox-reel-${{ github.run_number }}-${{ inputs.mode || 'full' }}
+          path: |
+            roblox-reel/*.mp4
+            roblox-reel/qa_stills/
+          retention-days: 30
+          if-no-files-found: warn

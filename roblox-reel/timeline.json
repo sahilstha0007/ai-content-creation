@@ -1,0 +1,1321 @@
+{
+  "fps": 30,
+  "segments": [
+    {
+      "id": "hook",
+      "shot": "HOME_WIDE",
+      "start": 0.0,
+      "end": 2.024,
+      "chunks": [
+        {
+          "start": 0.0,
+          "end": 0.636,
+          "words": [
+            {
+              "word": "In",
+              "start": 0.0,
+              "end": 0.116
+            },
+            {
+              "word": "this",
+              "start": 0.116,
+              "end": 0.347
+            },
+            {
+              "word": "town,",
+              "start": 0.347,
+              "end": 0.636
+            }
+          ]
+        },
+        {
+          "start": 0.636,
+          "end": 1.041,
+          "words": [
+            {
+              "word": "you",
+              "start": 0.636,
+              "end": 0.81
+            },
+            {
+              "word": "are",
+              "start": 0.81,
+              "end": 0.983
+            },
+            {
+              "word": "a",
+              "start": 0.983,
+              "end": 1.041
+            }
+          ]
+        },
+        {
+          "start": 1.041,
+          "end": 1.504,
+          "words": [
+            {
+              "word": "Tapri",
+              "start": 1.041,
+              "end": 1.33
+            },
+            {
+              "word": "or",
+              "start": 1.33,
+              "end": 1.445
+            },
+            {
+              "word": "a",
+              "start": 1.445,
+              "end": 1.504
+            }
+          ]
+        },
+        {
+          "start": 1.504,
+          "end": 2.024,
+          "words": [
+            {
+              "word": "Dhaba",
+              "start": 1.504,
+              "end": 1.793
+            },
+            {
+              "word": "guy.",
+              "start": 1.793,
+              "end": 2.024
+            }
+          ]
+        }
+      ],
+      "text": "In this town, you are a Tapri or a Dhaba guy."
+    },
+    {
+      "id": "chant_a",
+      "shot": "CHANT_MCU_A",
+      "start": 2.098,
+      "end": 4.732,
+      "chunks": [
+        {
+          "start": 2.098,
+          "end": 4.732,
+          "words": [
+            {
+              "word": "TAPRI!",
+              "start": 2.098,
+              "end": 2.976
+            },
+            {
+              "word": "TAPRI!",
+              "start": 2.976,
+              "end": 3.854
+            },
+            {
+              "word": "TAPRI!",
+              "start": 3.854,
+              "end": 4.732
+            }
+          ],
+          "chant": "A"
+        }
+      ],
+      "text": "TAPRI! TAPRI! TAPRI!"
+    },
+    {
+      "id": "chant_b",
+      "shot": "CHANT_MCU_B",
+      "start": 4.807,
+      "end": 7.337,
+      "chunks": [
+        {
+          "start": 4.807,
+          "end": 7.337,
+          "words": [
+            {
+              "word": "DHABA!",
+              "start": 4.807,
+              "end": 5.65
+            },
+            {
+              "word": "DHABA!",
+              "start": 5.65,
+              "end": 6.493
+            },
+            {
+              "word": "DHABA!",
+              "start": 6.493,
+              "end": 7.337
+            }
+          ],
+          "chant": "B"
+        }
+      ],
+      "text": "DHABA! DHABA! DHABA!"
+    },
+    {
+      "id": "world1",
+      "shot": "FACEOFF_2SHOT",
+      "start": 7.411,
+      "end": 9.777,
+      "chunks": [
+        {
+          "start": 7.411,
+          "end": 8.078,
+          "words": [
+            {
+              "word": "They",
+              "start": 7.411,
+              "end": 7.653
+            },
+            {
+              "word": "fight",
+              "start": 7.653,
+              "end": 7.957
+            },
+            {
+              "word": "at",
+              "start": 7.957,
+              "end": 8.078
+            }
+          ]
+        },
+        {
+          "start": 8.078,
+          "end": 8.928,
+          "words": [
+            {
+              "word": "the",
+              "start": 8.078,
+              "end": 8.26
+            },
+            {
+              "word": "market.",
+              "start": 8.26,
+              "end": 8.685
+            },
+            {
+              "word": "They",
+              "start": 8.685,
+              "end": 8.928
+            }
+          ]
+        },
+        {
+          "start": 8.928,
+          "end": 9.777,
+          "words": [
+            {
+              "word": "fight",
+              "start": 8.928,
+              "end": 9.231
+            },
+            {
+              "word": "at",
+              "start": 9.231,
+              "end": 9.352
+            },
+            {
+              "word": "school.",
+              "start": 9.352,
+              "end": 9.777
+            }
+          ]
+        }
+      ],
+      "text": "They fight at the market. They fight at school."
+    },
+    {
+      "id": "world2",
+      "shot": "LOW_GAG",
+      "start": 9.851,
+      "end": 11.31,
+      "chunks": [
+        {
+          "start": 9.851,
+          "end": 10.459,
+          "words": [
+            {
+              "word": "And",
+              "start": 9.851,
+              "end": 10.034
+            },
+            {
+              "word": "even",
+              "start": 10.034,
+              "end": 10.277
+            },
+            {
+              "word": "the",
+              "start": 10.277,
+              "end": 10.459
+            }
+          ]
+        },
+        {
+          "start": 10.459,
+          "end": 11.31,
+          "words": [
+            {
+              "word": "dogs",
+              "start": 10.459,
+              "end": 10.702
+            },
+            {
+              "word": "pick",
+              "start": 10.702,
+              "end": 10.945
+            },
+            {
+              "word": "sides.",
+              "start": 10.945,
+              "end": 11.31
+            }
+          ]
+        }
+      ],
+      "text": "And even the dogs pick sides."
+    },
+    {
+      "id": "odd",
+      "shot": "NIGHT_SIGN",
+      "start": 11.384,
+      "end": 13.289,
+      "chunks": [
+        {
+          "start": 11.384,
+          "end": 12.286,
+          "words": [
+            {
+              "word": "Every",
+              "start": 11.384,
+              "end": 11.635
+            },
+            {
+              "word": "night,",
+              "start": 11.635,
+              "end": 11.936
+            },
+            {
+              "word": "someone",
+              "start": 11.936,
+              "end": 12.286
+            }
+          ]
+        },
+        {
+          "start": 12.286,
+          "end": 13.039,
+          "words": [
+            {
+              "word": "repaints",
+              "start": 12.286,
+              "end": 12.688
+            },
+            {
+              "word": "the",
+              "start": 12.688,
+              "end": 12.838
+            },
+            {
+              "word": "town",
+              "start": 12.838,
+              "end": 13.039
+            }
+          ]
+        },
+        {
+          "start": 13.039,
+          "end": 13.289,
+          "words": [
+            {
+              "word": "sign.",
+              "start": 13.039,
+              "end": 13.289
+            }
+          ]
+        }
+      ],
+      "text": "Every night, someone repaints the town sign."
+    },
+    {
+      "id": "hero_a",
+      "shot": "INTRO_CU_A",
+      "start": 13.364,
+      "end": 17.887,
+      "chunks": [
+        {
+          "start": 13.364,
+          "end": 13.954,
+          "words": [
+            {
+              "word": "But",
+              "start": 13.364,
+              "end": 13.56
+            },
+            {
+              "word": "Ravi,",
+              "start": 13.56,
+              "end": 13.888
+            },
+            {
+              "word": "a",
+              "start": 13.888,
+              "end": 13.954
+            }
+          ]
+        },
+        {
+          "start": 13.954,
+          "end": 14.741,
+          "words": [
+            {
+              "word": "Tapri",
+              "start": 13.954,
+              "end": 14.281
+            },
+            {
+              "word": "kid,",
+              "start": 14.281,
+              "end": 14.543
+            },
+            {
+              "word": "has",
+              "start": 14.543,
+              "end": 14.741
+            }
+          ]
+        },
+        {
+          "start": 14.741,
+          "end": 15.462,
+          "words": [
+            {
+              "word": "a",
+              "start": 14.741,
+              "end": 14.806
+            },
+            {
+              "word": "secret.",
+              "start": 14.806,
+              "end": 15.265
+            },
+            {
+              "word": "His",
+              "start": 15.265,
+              "end": 15.462
+            }
+          ]
+        },
+        {
+          "start": 15.462,
+          "end": 16.249,
+          "words": [
+            {
+              "word": "best",
+              "start": 15.462,
+              "end": 15.724
+            },
+            {
+              "word": "friend",
+              "start": 15.724,
+              "end": 16.117
+            },
+            {
+              "word": "is",
+              "start": 16.117,
+              "end": 16.249
+            }
+          ]
+        },
+        {
+          "start": 16.249,
+          "end": 16.97,
+          "words": [
+            {
+              "word": "a",
+              "start": 16.249,
+              "end": 16.314
+            },
+            {
+              "word": "Dhaba",
+              "start": 16.314,
+              "end": 16.642
+            },
+            {
+              "word": "girl.",
+              "start": 16.642,
+              "end": 16.97
+            }
+          ]
+        },
+        {
+          "start": 16.97,
+          "end": 17.559,
+          "words": [
+            {
+              "word": "Her",
+              "start": 16.97,
+              "end": 17.166
+            },
+            {
+              "word": "name",
+              "start": 17.166,
+              "end": 17.429
+            },
+            {
+              "word": "is",
+              "start": 17.429,
+              "end": 17.559
+            }
+          ]
+        },
+        {
+          "start": 17.559,
+          "end": 17.887,
+          "words": [
+            {
+              "word": "Sita.",
+              "start": 17.559,
+              "end": 17.887
+            }
+          ]
+        }
+      ],
+      "text": "But Ravi, a Tapri kid, has a secret. His best friend is a Dhaba girl. Her name is Sita."
+    },
+    {
+      "id": "secret",
+      "shot": "SECRET_SPOT",
+      "start": 17.962,
+      "end": 20.611,
+      "chunks": [
+        {
+          "start": 17.962,
+          "end": 18.741,
+          "words": [
+            {
+              "word": "They",
+              "start": 17.962,
+              "end": 18.118
+            },
+            {
+              "word": "cannot",
+              "start": 18.118,
+              "end": 18.351
+            },
+            {
+              "word": "understand",
+              "start": 18.351,
+              "end": 18.741
+            }
+          ]
+        },
+        {
+          "start": 18.741,
+          "end": 19.208,
+          "words": [
+            {
+              "word": "each",
+              "start": 18.741,
+              "end": 18.897
+            },
+            {
+              "word": "other,",
+              "start": 18.897,
+              "end": 19.131
+            },
+            {
+              "word": "so",
+              "start": 19.131,
+              "end": 19.208
+            }
+          ]
+        },
+        {
+          "start": 19.208,
+          "end": 19.598,
+          "words": [
+            {
+              "word": "they",
+              "start": 19.208,
+              "end": 19.364
+            },
+            {
+              "word": "talk",
+              "start": 19.364,
+              "end": 19.52
+            },
+            {
+              "word": "in",
+              "start": 19.52,
+              "end": 19.598
+            }
+          ]
+        },
+        {
+          "start": 19.598,
+          "end": 20.221,
+          "words": [
+            {
+              "word": "drawings",
+              "start": 19.598,
+              "end": 19.909
+            },
+            {
+              "word": "under",
+              "start": 19.909,
+              "end": 20.104
+            },
+            {
+              "word": "the",
+              "start": 20.104,
+              "end": 20.221
+            }
+          ]
+        },
+        {
+          "start": 20.221,
+          "end": 20.611,
+          "words": [
+            {
+              "word": "old",
+              "start": 20.221,
+              "end": 20.338
+            },
+            {
+              "word": "bridge.",
+              "start": 20.338,
+              "end": 20.611
+            }
+          ]
+        }
+      ],
+      "text": "They cannot understand each other, so they talk in drawings under the old bridge."
+    },
+    {
+      "id": "inciting",
+      "shot": "AUTHORITY_FULL",
+      "start": 20.685,
+      "end": 22.203,
+      "chunks": [
+        {
+          "start": 20.685,
+          "end": 21.303,
+          "words": [
+            {
+              "word": "Until",
+              "start": 20.685,
+              "end": 20.966
+            },
+            {
+              "word": "the",
+              "start": 20.966,
+              "end": 21.135
+            },
+            {
+              "word": "day",
+              "start": 21.135,
+              "end": 21.303
+            }
+          ]
+        },
+        {
+          "start": 21.303,
+          "end": 22.203,
+          "words": [
+            {
+              "word": "Auntie",
+              "start": 21.303,
+              "end": 21.641
+            },
+            {
+              "word": "found",
+              "start": 21.641,
+              "end": 21.922
+            },
+            {
+              "word": "them.",
+              "start": 21.922,
+              "end": 22.203
+            }
+          ]
+        }
+      ],
+      "text": "Until the day Auntie found them."
+    },
+    {
+      "id": "chant_aunty",
+      "shot": "CHANT_MCU_AUNTY",
+      "start": 22.277,
+      "end": 24.911,
+      "chunks": [
+        {
+          "start": 22.277,
+          "end": 24.911,
+          "words": [
+            {
+              "word": "TAPRI!",
+              "start": 22.277,
+              "end": 23.155
+            },
+            {
+              "word": "TAPRI!",
+              "start": 23.155,
+              "end": 24.033
+            },
+            {
+              "word": "TAPRI!",
+              "start": 24.033,
+              "end": 24.911
+            }
+          ],
+          "chant": "B"
+        }
+      ],
+      "text": "TAPRI! TAPRI! TAPRI!"
+    },
+    {
+      "id": "drag",
+      "shot": "DRAG_WIDE",
+      "start": 24.986,
+      "end": 26.4,
+      "chunks": [
+        {
+          "start": 24.986,
+          "end": 26.028,
+          "words": [
+            {
+              "word": "Sita",
+              "start": 24.986,
+              "end": 25.284
+            },
+            {
+              "word": "was",
+              "start": 25.284,
+              "end": 25.507
+            },
+            {
+              "word": "dragged",
+              "start": 25.507,
+              "end": 26.028
+            }
+          ]
+        },
+        {
+          "start": 26.028,
+          "end": 26.4,
+          "words": [
+            {
+              "word": "away.",
+              "start": 26.028,
+              "end": 26.4
+            }
+          ]
+        }
+      ],
+      "text": "Sita was dragged away."
+    },
+    {
+      "id": "showdown",
+      "shot": "ARMIES_MARCH",
+      "start": 26.474,
+      "end": 30.492,
+      "chunks": [
+        {
+          "start": 26.474,
+          "end": 27.136,
+          "words": [
+            {
+              "word": "The",
+              "start": 26.474,
+              "end": 26.607
+            },
+            {
+              "word": "next",
+              "start": 26.607,
+              "end": 26.783
+            },
+            {
+              "word": "morning,",
+              "start": 26.783,
+              "end": 27.136
+            }
+          ]
+        },
+        {
+          "start": 27.136,
+          "end": 27.843,
+          "words": [
+            {
+              "word": "both",
+              "start": 27.136,
+              "end": 27.313
+            },
+            {
+              "word": "sides",
+              "start": 27.313,
+              "end": 27.534
+            },
+            {
+              "word": "marched",
+              "start": 27.534,
+              "end": 27.843
+            }
+          ]
+        },
+        {
+          "start": 27.843,
+          "end": 28.24,
+          "words": [
+            {
+              "word": "to",
+              "start": 27.843,
+              "end": 27.931
+            },
+            {
+              "word": "the",
+              "start": 27.931,
+              "end": 28.064
+            },
+            {
+              "word": "town",
+              "start": 28.064,
+              "end": 28.24
+            }
+          ]
+        },
+        {
+          "start": 28.24,
+          "end": 29.035,
+          "words": [
+            {
+              "word": "sign.",
+              "start": 28.24,
+              "end": 28.461
+            },
+            {
+              "word": "Whoever",
+              "start": 28.461,
+              "end": 28.77
+            },
+            {
+              "word": "yelled",
+              "start": 28.77,
+              "end": 29.035
+            }
+          ]
+        },
+        {
+          "start": 29.035,
+          "end": 29.697,
+          "words": [
+            {
+              "word": "the",
+              "start": 29.035,
+              "end": 29.168
+            },
+            {
+              "word": "loudest",
+              "start": 29.168,
+              "end": 29.476
+            },
+            {
+              "word": "would",
+              "start": 29.476,
+              "end": 29.697
+            }
+          ]
+        },
+        {
+          "start": 29.697,
+          "end": 30.139,
+          "words": [
+            {
+              "word": "own",
+              "start": 29.697,
+              "end": 29.83
+            },
+            {
+              "word": "the",
+              "start": 29.83,
+              "end": 29.962
+            },
+            {
+              "word": "town",
+              "start": 29.962,
+              "end": 30.139
+            }
+          ]
+        },
+        {
+          "start": 30.139,
+          "end": 30.492,
+          "words": [
+            {
+              "word": "forever.",
+              "start": 30.139,
+              "end": 30.492
+            }
+          ]
+        }
+      ],
+      "text": "The next morning, both sides marched to the town sign. Whoever yelled the loudest would own the town forever."
+    },
+    {
+      "id": "crowd_chant",
+      "shot": "CROWD_CHANT",
+      "start": 30.566,
+      "end": 33.989,
+      "chunks": [
+        {
+          "start": 30.566,
+          "end": 33.133,
+          "words": [
+            {
+              "word": "TAPRI!",
+              "start": 30.566,
+              "end": 31.422
+            },
+            {
+              "word": "DHABA!",
+              "start": 31.422,
+              "end": 32.278
+            },
+            {
+              "word": "TAPRI!",
+              "start": 32.278,
+              "end": 33.133
+            }
+          ]
+        },
+        {
+          "start": 33.133,
+          "end": 33.989,
+          "words": [
+            {
+              "word": "DHABA!",
+              "start": 33.133,
+              "end": 33.989
+            }
+          ]
+        }
+      ],
+      "text": "TAPRI! DHABA! TAPRI! DHABA!"
+    },
+    {
+      "id": "climax",
+      "shot": "HEROES_CENTRE",
+      "start": 34.064,
+      "end": 36.772,
+      "chunks": [
+        {
+          "start": 34.064,
+          "end": 34.586,
+          "words": [
+            {
+              "word": "Then",
+              "start": 34.064,
+              "end": 34.254
+            },
+            {
+              "word": "Ravi",
+              "start": 34.254,
+              "end": 34.444
+            },
+            {
+              "word": "and",
+              "start": 34.444,
+              "end": 34.586
+            }
+          ]
+        },
+        {
+          "start": 34.586,
+          "end": 35.252,
+          "words": [
+            {
+              "word": "Sita",
+              "start": 34.586,
+              "end": 34.776
+            },
+            {
+              "word": "held",
+              "start": 34.776,
+              "end": 34.966
+            },
+            {
+              "word": "hands,",
+              "start": 34.966,
+              "end": 35.252
+            }
+          ]
+        },
+        {
+          "start": 35.252,
+          "end": 35.632,
+          "words": [
+            {
+              "word": "and",
+              "start": 35.252,
+              "end": 35.394
+            },
+            {
+              "word": "said",
+              "start": 35.394,
+              "end": 35.584
+            },
+            {
+              "word": "a",
+              "start": 35.584,
+              "end": 35.632
+            }
+          ]
+        },
+        {
+          "start": 35.632,
+          "end": 36.06,
+          "words": [
+            {
+              "word": "new",
+              "start": 35.632,
+              "end": 35.774
+            },
+            {
+              "word": "word",
+              "start": 35.774,
+              "end": 35.964
+            },
+            {
+              "word": "no",
+              "start": 35.964,
+              "end": 36.06
+            }
+          ]
+        },
+        {
+          "start": 36.06,
+          "end": 36.534,
+          "words": [
+            {
+              "word": "one",
+              "start": 36.06,
+              "end": 36.202
+            },
+            {
+              "word": "had",
+              "start": 36.202,
+              "end": 36.344
+            },
+            {
+              "word": "ever",
+              "start": 36.344,
+              "end": 36.534
+            }
+          ]
+        },
+        {
+          "start": 36.534,
+          "end": 36.772,
+          "words": [
+            {
+              "word": "said.",
+              "start": 36.534,
+              "end": 36.772
+            }
+          ]
+        }
+      ],
+      "text": "Then Ravi and Sita held hands, and said a new word no one had ever said."
+    },
+    {
+      "id": "sign",
+      "shot": "SIGN_CHANGE",
+      "start": 36.846,
+      "end": 38.84,
+      "chunks": [
+        {
+          "start": 36.846,
+          "end": 38.043,
+          "words": [
+            {
+              "word": "Half",
+              "start": 36.846,
+              "end": 37.245
+            },
+            {
+              "word": "cup.",
+              "start": 37.245,
+              "end": 37.644
+            },
+            {
+              "word": "Full",
+              "start": 37.644,
+              "end": 38.043
+            }
+          ]
+        },
+        {
+          "start": 38.043,
+          "end": 38.84,
+          "words": [
+            {
+              "word": "respect.",
+              "start": 38.043,
+              "end": 38.84
+            }
+          ]
+        }
+      ],
+      "text": "Half cup. Full respect."
+    },
+    {
+      "id": "silence",
+      "shot": "SILENCE_WIDE",
+      "start": 38.915,
+      "end": 40.076,
+      "chunks": [
+        {
+          "start": 38.915,
+          "end": 40.076,
+          "words": [
+            {
+              "word": "Silence.",
+              "start": 38.915,
+              "end": 40.076
+            }
+          ]
+        }
+      ],
+      "text": "Silence."
+    },
+    {
+      "id": "twist_setup",
+      "shot": "TWIST_ECU",
+      "start": 40.15,
+      "end": 41.742,
+      "chunks": [
+        {
+          "start": 40.15,
+          "end": 40.922,
+          "words": [
+            {
+              "word": "Then",
+              "start": 40.15,
+              "end": 40.343
+            },
+            {
+              "word": "Auntie",
+              "start": 40.343,
+              "end": 40.632
+            },
+            {
+              "word": "slowly",
+              "start": 40.632,
+              "end": 40.922
+            }
+          ]
+        },
+        {
+          "start": 40.922,
+          "end": 41.742,
+          "words": [
+            {
+              "word": "opened",
+              "start": 40.922,
+              "end": 41.212
+            },
+            {
+              "word": "her",
+              "start": 41.212,
+              "end": 41.356
+            },
+            {
+              "word": "mouth...",
+              "start": 41.356,
+              "end": 41.742
+            }
+          ]
+        }
+      ],
+      "text": "Then Auntie slowly opened her mouth..."
+    },
+    {
+      "id": "twist",
+      "shot": "TWIST_ECU",
+      "start": 41.817,
+      "end": 43.201,
+      "chunks": [
+        {
+          "start": 41.817,
+          "end": 43.201,
+          "words": [
+            {
+              "word": "DHABA",
+              "start": 41.817,
+              "end": 42.224
+            },
+            {
+              "word": "DHABA,",
+              "start": 42.224,
+              "end": 42.712
+            },
+            {
+              "word": "TAPRI?",
+              "start": 42.712,
+              "end": 43.201
+            }
+          ],
+          "chant": "B"
+        }
+      ],
+      "text": "DHABA DHABA, TAPRI?"
+    },
+    {
+      "id": "cta",
+      "shot": "CTA_WIDE",
+      "start": 43.275,
+      "end": 47.814,
+      "chunks": [
+        {
+          "start": 43.275,
+          "end": 43.983,
+          "words": [
+            {
+              "word": "So,",
+              "start": 43.275,
+              "end": 43.452
+            },
+            {
+              "word": "which",
+              "start": 43.452,
+              "end": 43.747
+            },
+            {
+              "word": "side",
+              "start": 43.747,
+              "end": 43.983
+            }
+          ]
+        },
+        {
+          "start": 43.983,
+          "end": 44.513,
+          "words": [
+            {
+              "word": "are",
+              "start": 43.983,
+              "end": 44.159
+            },
+            {
+              "word": "you",
+              "start": 44.159,
+              "end": 44.336
+            },
+            {
+              "word": "on?",
+              "start": 44.336,
+              "end": 44.513
+            }
+          ]
+        },
+        {
+          "start": 44.513,
+          "end": 45.338,
+          "words": [
+            {
+              "word": "Comment",
+              "start": 44.513,
+              "end": 44.926
+            },
+            {
+              "word": "TAPRI",
+              "start": 44.926,
+              "end": 45.22
+            },
+            {
+              "word": "or",
+              "start": 45.22,
+              "end": 45.338
+            }
+          ]
+        },
+        {
+          "start": 45.338,
+          "end": 46.104,
+          "words": [
+            {
+              "word": "DHABA.",
+              "start": 45.338,
+              "end": 45.692
+            },
+            {
+              "word": "The",
+              "start": 45.692,
+              "end": 45.869
+            },
+            {
+              "word": "side",
+              "start": 45.869,
+              "end": 46.104
+            }
+          ]
+        },
+        {
+          "start": 46.104,
+          "end": 46.753,
+          "words": [
+            {
+              "word": "with",
+              "start": 46.104,
+              "end": 46.34
+            },
+            {
+              "word": "the",
+              "start": 46.34,
+              "end": 46.517
+            },
+            {
+              "word": "most",
+              "start": 46.517,
+              "end": 46.753
+            }
+          ]
+        },
+        {
+          "start": 46.753,
+          "end": 47.696,
+          "words": [
+            {
+              "word": "comments",
+              "start": 46.753,
+              "end": 47.224
+            },
+            {
+              "word": "wins",
+              "start": 47.224,
+              "end": 47.461
+            },
+            {
+              "word": "Part",
+              "start": 47.461,
+              "end": 47.696
+            }
+          ]
+        },
+        {
+          "start": 47.696,
+          "end": 47.814,
+          "words": [
+            {
+              "word": "2.",
+              "start": 47.696,
+              "end": 47.814
+            }
+          ]
+        }
+      ],
+      "text": "So, which side are you on? Comment TAPRI or DHABA. The side with the most comments wins Part 2."
+    }
+  ],
+  "duration": 48.3,
+  "total_frames": 1449
+}
