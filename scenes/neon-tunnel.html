@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Neon Tunnel - Three.js preview</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05060a; overflow: hidden; }
+  canvas { display: block; }
+  #hint { position: fixed; left: 12px; bottom: 10px; color: #9ad;
+          font: 12px/1.4 system-ui, sans-serif; opacity: .7; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="hint">Neon tunnel preview - move the mouse to steer</div>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x05060a, 0.028);
+
+const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.1, 200);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+// particles: rings + dust
+const TUNNEL = 78, SPACING = 3, RINGS = Math.floor(TUNNEL / SPACING);
+const PER_RING = 160, DUST = 2200;
+const COUNT = RINGS * PER_RING + DUST;
+
+const positions = new Float32Array(COUNT * 3);
+const colors = new Float32Array(COUNT * 3);
+const z0 = new Float32Array(COUNT);
+const angle = new Float32Array(COUNT);
+const radius = new Float32Array(COUNT);
+
+const palette = [[0.1, 0.85, 0.75], [0.85, 0.2, 0.7], [1, 0.55, 0.15], [0.35, 0.45, 1]];
+let i = 0;
+for (let k = 0; k < RINGS; k++) {
+  const c = palette[k % palette.length];
+  for (let j = 0; j < PER_RING; j++, i++) {
+    z0[i] = k * SPACING;
+    angle[i] = Math.random() * Math.PI * 2;
+    radius[i] = 2.6 * (0.95 + Math.random() * 0.1);
+    colors[i * 3] = c[0]; colors[i * 3 + 1] = c[1]; colors[i * 3 + 2] = c[2];
+  }
+}
+for (let d = 0; d < DUST; d++, i++) {
+  z0[i] = Math.random() * TUNNEL;
+  angle[i] = Math.random() * Math.PI * 2;
+  radius[i] = 2.6 * Math.pow(Math.random(), 0.8) * 2.4;
+  const amber = Math.random() < 0.12;
+  colors[i * 3] = amber ? 1 : 0.6;
+  colors[i * 3 + 1] = amber ? 0.7 : 0.9;
+  colors[i * 3 + 2] = amber ? 0.35 : 1;
+}
+
+const geo = new THREE.BufferGeometry();
+geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+const mat = new THREE.PointsMaterial({
+  size: 0.09, vertexColors: true, transparent: true,
+  blending: THREE.AdditiveBlending, depthWrite: false,
+});
+scene.add(new THREE.Points(geo, mat));
+
+const mouse = { x: 0, y: 0 };
+addEventListener("pointermove", (e) => {
+  mouse.x = (e.clientX / innerWidth) * 2 - 1;
+  mouse.y = (e.clientY / innerHeight) * 2 - 1;
+});
+
+const clock = new THREE.Clock();
+let travel = 0;
+
+function animate() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  travel += dt * 6;
+
+  for (let n = 0; n < COUNT; n++) {
+    const z = ((z0[n] - travel) % TUNNEL + TUNNEL) % TUNNEL + 0.5;
+    const a = angle[n] + travel * 0.03;
+    positions[n * 3] = Math.cos(a) * radius[n];
+    positions[n * 3 + 1] = Math.sin(a) * radius[n];
+    positions[n * 3 + 2] = -z; // three.js camera looks down -z
+  }
+  geo.attributes.position.needsUpdate = true;
+
+  camera.position.x += (mouse.x * 0.8 - camera.position.x) * 0.05;
+  camera.position.y += (-mouse.y * 0.5 - camera.position.y) * 0.05;
+  camera.rotation.z = Math.sin(travel * 0.05) * 0.1;
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+animate();
+
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+name: 3D science short
+
+# Renders the bundled turtle example end-to-end in the cloud:
+# story -> Kokoro voice -> Three.js frames (headless Chrome) -> ffmpeg mp4.
+# Trigger manually from the Actions tab.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: 3d-science-shorts
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache voice + timing models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/portrait-voice
+          key: portrait-voice-v1
+
+      - name: Install Python dependencies
+        run: >
+          pip install numpy Pillow websockets imageio-ffmpeg
+          kokoro-onnx soundfile faster-whisper
+
+      - name: Check setup
+        run: python scripts/setup.py --install
+
+      - name: Create episode from the turtle example
+        run: python scripts/new_story.py ../episode
+
+      - name: Record narration (Kokoro)
+        run: python scripts/voice.py ../episode
+
+      - name: Render check stills
+        run: |
+          python scripts/render.py ../episode stills
+          python scripts/check.py ../episode --stills
+        continue-on-error: true
+
+      - name: Render frames (headless Chrome)
+        run: python scripts/render.py ../episode frames
+
+      - name: Encode mp4
+        run: python scripts/encode.py ../episode
+
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3d-science-short
+          path: |
+            episode/out/short.mp4
+            episode/story.json
+            episode/sources.md
+            episode/build/script.txt
+          retention-days: 14

@@ -1,0 +1,42 @@
+name: Render 3D video
+
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: Clip length in seconds
+        default: "6"
+      width:
+        description: Frame width
+        default: "540"
+      height:
+        description: Frame height
+        default: "960"
+  push:
+    paths:
+      - "scripts/render_neon_tunnel.py"
+      - ".github/workflows/render.yml"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install numpy
+      - name: Render clip
+        run: |
+          python3 scripts/render_neon_tunnel.py output/neon-tunnel.mp4 \
+            --seconds "${{ inputs.seconds || '6' }}" \
+            --width "${{ inputs.width || '540' }}" \
+            --height "${{ inputs.height || '960' }}"
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: neon-tunnel
+          path: output/*.mp4
+          retention-days: 14
