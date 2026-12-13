@@ -51,15 +51,11 @@ def passed(levels):
 
 
 def master(source, output, frames):
-    # The AAC encoder can add overshoots. Retry only the audio from the original WAV.
-    target, peak = LUFS, -1.8
+    # The AAC encoder can add overshoots. Retry from the original WAV and
+    # steer the loudnorm target until the decoded file passes the checks.
+    target = -13.0
     for attempt in range(4):
-        effect, levels = measure(source, target, peak, pre=PRE)
-        if not attempt:
-            print('Source', report(levels))
-        effect += (f":measured_I={levels['input_i']}:measured_TP={levels['input_tp']}"
-                   f":measured_LRA={levels['input_lra']}:measured_thresh={levels['input_thresh']}"
-                   f":offset={levels['target_offset']}:linear=true")
+        effect = PRE + f'loudnorm=I={target}:TP=-1.8:LRA=11'
         samples = round(RATE * frames / FPS)
         effect += f',aresample={RATE},apad=whole_len={samples},atrim=end_sample={samples}'
         ffmpeg('-i', str(source), '-map', '0:a:0', '-vn', '-af', effect,
@@ -68,9 +64,7 @@ def master(source, output, frames):
         print('Decoded AAC', report(check))
         if passed(check):
             return
-        if check['input_tp'] >= CEILING:
-            peak = round(max(-8, peak - (check['input_tp'] - CEILING) - .5), 2)
-        target = round(max(-17, min(-11, target + LUFS - check['input_i'])), 2)
+        target = round(max(-16, min(-11, target + (LUFS - check['input_i']))), 2)
     raise SystemExit('AAC level check failed. ' + report(check))
 
 
