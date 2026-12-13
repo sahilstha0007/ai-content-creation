@@ -30,13 +30,6 @@ jobs:
           done < /tmp/list.txt
           find ../episode -name 'words.json' -o -name 'voice.wav' | head
           find ../frames-all -name 'f*.jpg' | wc -l
-      - name: Get gap frames
-        uses: dawidd6/action-download-artifact@v2
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          run_id: 49120513758
-          name: etna-gap-stills
-          path: gap-stills
       - name: Merge frames (1495 + 121 gap = 1616) and encode
         run: |
           mkdir -p ../episode/build/frames
@@ -45,7 +38,7 @@ jobs:
           dst = '../episode/build/frames'
           for f in glob.glob('../frames-all/**/f*.jpg', recursive=True):
               shutil.copyfile(f, os.path.join(dst, os.path.basename(f)))
-          gap = sorted(glob.glob('gap-stills/**/*.jpg', recursive=True))
+          gap = sorted(glob.glob('../episodes/etna-zafferana/build/stills/*.jpg'))
           print('gap stills', len(gap))
           missing = list(range(314,404)) + list(range(1181,1212))
           assert len(gap) == len(missing) == 121, (len(gap), len(missing))
