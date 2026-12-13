@@ -167,7 +167,7 @@ function captainCell() {
 
 function neurony() {
   const g = new THREE.Group();
-  const bodyMat = mat(0xc79cf0, { roughness: 0.42, emissive: 0x4a1e78, emissiveIntensity: 1.15 });
+  const bodyMat = mat(0xc79cf0, { roughness: 0.42, emissive: 0x3a1a5e, emissiveIntensity: 0.55 });
   const soma = new THREE.Mesh(sphere(0.62, 32, 24), bodyMat);
   soma.scale.set(1, 0.92, 1);
   g.add(soma);
@@ -643,9 +643,9 @@ function applyCamera(setName, u, t) {
   } else if (setName === 'tissue') {
     // wide enough to hold germ + neutrophil together
     const a = lerp(-0.5, 0.35, smooth(u));
-    const rad = lerp(8.6, 6.6, smooth(u));
-    camera.position.set(Math.sin(a) * rad, lerp(1.4, 0.2, smooth(u)), Math.cos(a) * rad);
-    camera.lookAt(-1.0, 0.0, -1.0);
+    const rad = lerp(6.2, 5.0, smooth(u));
+    camera.position.set(Math.sin(a) * rad, lerp(1.1, 0.15, smooth(u)), Math.cos(a) * rad);
+    camera.lookAt(-0.35, -0.1, 2.0);
     camera.position.add(shake(0.06, 7.2));
   }
 }
@@ -712,7 +712,7 @@ function update(t) {
     CAP.position.set(Math.cos(ang) * rad, lerp(2.8, -1.4, cyc), Math.sin(ang) * rad);
     CAP.rotation.y = -ang + Math.PI / 2;
     CAP.rotation.z = Math.sin(t * 3.2) * 0.12;
-    CAP.scale.setScalar(0.62);
+    CAP.scale.setScalar(0.5);
   }
 
   if (shot.set === 'lung') {
@@ -812,35 +812,37 @@ function update(t) {
     const hack = 1 + Math.sin(t * 9) * 0.12;
     wound.scale.setScalar(hack);
 
-    // Germ hacks at the wall, in front of the camera plane
+    // Portrait framing leaves ~27 deg of horizontal FOV, so both actors must
+    // stay close to the view axis. Germ sits just left of centre, near the lens.
     GERM.visible = true;
     const gIn = smooth(local / 1.2);
-    const germPos = new THREE.Vector3(lerp(-5.2, -3.0, easeOut(gIn)), 0.1 + Math.sin(local * 3.4) * 0.14, lerp(2.0, 1.2, gIn));
+    const germPos = new THREE.Vector3(lerp(-2.1, -1.0, easeOut(gIn)), -0.15 + Math.sin(local * 3.4) * 0.1, lerp(3.2, 2.2, gIn));
     GERM.position.copy(germPos);
-    GERM.rotation.y = -0.5;
+    GERM.rotation.y = -0.9;
     GERM.rotation.z = Math.sin(local * 5.1) * 0.16;
-    GERM.scale.setScalar(1.15);
+    GERM.scale.setScalar(0.85);
 
-    // Spike slides in and engulfs
+    // Spike slides in from the right and engulfs
     SPK.visible = true;
     const sIn = smooth((local - 1.4) / 2.2);
     const engulf = smooth((local - 4.0) / 1.6);
-    const from = new THREE.Vector3(6.6, 1.8, 4.4);
-    const to = new THREE.Vector3(germPos.x + 1.5, germPos.y + 0.1, germPos.z + 0.5);
+    const from = new THREE.Vector3(2.6, 0.9, 3.4);
+    const to = new THREE.Vector3(germPos.x + 0.55, germPos.y + 0.05, germPos.z + 0.15);
     const target = from.clone().lerp(to, sIn);
     const wobble = new THREE.Vector3(Math.sin(local * 4) * 0.25, Math.cos(local * 3.2) * 0.2, 0);
     SPK.position.copy(target).add(wobble);
     SPK.rotation.y = lerp(2.6, 0.6, sIn);
     SPK.rotation.z = Math.sin(local * 3) * 0.2;
-    const swell = 1 + engulf * 0.35;
-    SPK.scale.setScalar(lerp(0.85, 1.05, sIn) * swell);
+    const swell = 1 + engulf * 0.3;
+    SPK.scale.setScalar(lerp(0.52, 0.62, sIn) * swell);
     SPK.userData.spikes.forEach((c, i) => {
       const base = 0.62 + 0.42;
       c.position.copy(c.position.clone().normalize().multiplyScalar(base + Math.sin(t * 6 + i) * 0.02 + engulf * 0.12));
     });
     // germ shrinks as it gets engulfed
-    GERM.scale.setScalar(lerp(1.15, 0.45, engulf));
-    GERM.position.y = lerp(GERM.position.y, SPK.position.y, engulf * 0.9);
+    GERM.scale.setScalar(lerp(0.85, 0.3, engulf));
+    GERM.position.x = lerp(germPos.x, SPK.position.x - 0.15, engulf);
+    GERM.position.y = lerp(germPos.y, SPK.position.y, engulf);
   }
 }
 
