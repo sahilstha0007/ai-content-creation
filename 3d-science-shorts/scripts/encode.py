@@ -55,7 +55,7 @@ def master(source, output, frames):
     # steer the loudnorm target until the decoded file passes the checks.
     target = -13.0
     for attempt in range(4):
-        effect = PRE + f'loudnorm=I={target}:TP=-1.8:LRA=11'
+        effect = PRE + f'loudnorm=I={target}:TP=-1.3:LRA=11'
         samples = round(RATE * frames / FPS)
         effect += f',aresample={RATE},apad=whole_len={samples},atrim=end_sample={samples}'
         ffmpeg('-i', str(source), '-map', '0:a:0', '-vn', '-af', effect,
