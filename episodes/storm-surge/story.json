@@ -75,7 +75,7 @@
       "at": 19.2,
       "end": 22.4,
       "scene": "port",
-      "view": "wall",
+      "view": "entrance",
       "voice": "The wall held, but the sea came over it.",
       "groups": [2, 2, 2, 3],
       "transition": {"type": "match"}
