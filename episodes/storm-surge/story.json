@@ -1,0 +1,114 @@
+{
+  "title": "The storm that climbed into the harbour",
+  "subject": "blocks",
+  "tail": 0.6,
+  "blocks": [
+    {"id": "port", "type": "harbour", "options": {"storm": 1, "wall": true, "beacon": true}},
+    {"id": "sea", "type": "sea", "options": {"storm": 0.8}},
+    {"id": "wave", "type": "waves", "options": {"storm": 1}},
+    {"id": "boat", "type": "boat", "options": {"water": true, "travel": 4}},
+    {"id": "fisher", "type": "fisherman"}
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "at": 0,
+      "end": 3.2,
+      "scene": "port",
+      "view": "quay",
+      "voice": "The tide charts said tonight would be safe.",
+      "groups": [3, 2, 3],
+      "transition": {"type": "cut"}
+    },
+    {
+      "id": 2,
+      "at": 3.2,
+      "end": 6.4,
+      "scene": "sea",
+      "view": "horizon",
+      "voice": "But low pressure lifts the sea like a straw.",
+      "groups": [2, 2, 2, 3],
+      "transition": {"type": "cut"}
+    },
+    {
+      "id": 3,
+      "at": 6.4,
+      "end": 9.6,
+      "scene": "wave",
+      "view": "breakers",
+      "voice": "Then wind piles water behind it.",
+      "groups": [2, 2, 2],
+      "transition": {"type": "cut"}
+    },
+    {
+      "id": 4,
+      "at": 9.6,
+      "end": 12.8,
+      "scene": "port",
+      "view": "entrance",
+      "voice": "In the shallow harbour mouth, the water cannot spread out.",
+      "groups": [3, 3, 2, 2],
+      "transition": {"type": "cut"}
+    },
+    {
+      "id": 5,
+      "at": 12.8,
+      "end": 15.8,
+      "scene": "boat",
+      "view": "broadside",
+      "voice": "So it climbs, a boat length in an hour.",
+      "groups": [3, 2, 2, 2],
+      "transition": {"type": "cut"}
+    },
+    {
+      "id": 6,
+      "at": 15.8,
+      "end": 19.2,
+      "scene": "port",
+      "view": "basin",
+      "voice": "You see: one metre from the pressure drop, three more from the wind.",
+      "groups": [2, 3, 3, 2, 3],
+      "transition": {"type": "cut"}
+    },
+    {
+      "id": 7,
+      "at": 19.2,
+      "end": 22.4,
+      "scene": "port",
+      "view": "wall",
+      "voice": "The wall held, but the sea came over it.",
+      "groups": [2, 2, 2, 3],
+      "transition": {"type": "match"}
+    },
+    {
+      "id": 8,
+      "at": 22.4,
+      "end": 25.6,
+      "scene": "fisher",
+      "view": "rail",
+      "voice": "So the fisherman rowed his boat to the square.",
+      "groups": [3, 2, 2, 2],
+      "transition": {"type": "cut"}
+    },
+    {
+      "id": 9,
+      "at": 25.6,
+      "end": 28.8,
+      "scene": "port",
+      "view": "quay",
+      "voice": "By morning, the harbour smelled of diesel and rope.",
+      "groups": [2, 2, 2, 3],
+      "transition": {"type": "cut"}
+    },
+    {
+      "id": 10,
+      "at": 28.8,
+      "end": 32.4,
+      "scene": "sea",
+      "view": "horizon",
+      "voice": "The sea gives back what it borrows, usually.",
+      "groups": [2, 2, 2, 2],
+      "transition": {"type": "cut"}
+    }
+  ]
+}

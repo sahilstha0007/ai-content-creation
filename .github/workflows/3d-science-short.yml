@@ -14,6 +14,9 @@ on:
         type: choice
         options: [turtle, harbour]
         default: turtle
+      story_path:
+        description: Optional repo folder with a custom story.json (overrides example)
+        default: ""
 
 jobs:
   prepare:
@@ -39,7 +42,13 @@ jobs:
       - name: Check setup
         run: python scripts/setup.py --install
       - name: Create episode
-        run: python scripts/new_story.py ../episode --example "${{ inputs.example }}"
+        run: |
+          if [ -n "${{ inputs.story_path }}" ]; then
+            mkdir -p ../episode
+            cp "${{ inputs.story_path }}"/* ../episode/
+          else
+            python scripts/new_story.py ../episode --example "${{ inputs.example }}"
+          fi
       - name: Record narration (Kokoro)
         run: python scripts/voice.py ../episode
       - name: Upload episode
