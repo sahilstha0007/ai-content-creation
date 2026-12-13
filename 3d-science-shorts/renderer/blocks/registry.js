@@ -58,6 +58,7 @@ export function makeStage(T,scene,story,owners,moveCamera=(T,c,m)=>m){
    if(!(meta.focus>0&&meta.span>0&&[meta.focus,meta.span,...meta.keyTarget,...cam.matrixWorld.elements].every(Number.isFinite)))throw Error('Invalid placement in shot '+s.id);
   }
   scene.background=meta.background??sky;
+  if(meta.fog!=null&&scene.fog)scene.fog.color.set(meta.fog);
   return meta;
  };
 }

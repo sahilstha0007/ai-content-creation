@@ -1,0 +1,117 @@
+name: Lamplighter reel
+
+# Renders episodes/lamplighter as a 3D character reel, 1080x1920, in the cloud.
+#   prepare: Kokoro voice + word timing
+#   render : 4 parallel shards in headless Chrome
+#   encode : merge shards, ffmpeg mp4, loudness check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: 3d-science-shorts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache voice + timing models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/portrait-voice
+          key: portrait-voice-v1
+      - name: Install Python dependencies
+        run: >
+          pip install numpy Pillow websockets imageio-ffmpeg
+          kokoro-onnx soundfile faster-whisper
+      - name: Check setup
+        run: python scripts/setup.py --install
+      - name: Create episode
+        run: |
+          mkdir -p ../episode
+          cp -r "${GITHUB_WORKSPACE}/episodes/lamplighter/." ../episode/
+      - name: Record narration (Kokoro)
+        run: python scripts/voice.py ../episode
+      - name: Upload episode
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode
+          path: episode
+          retention-days: 7
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    defaults:
+      run:
+        working-directory: 3d-science-shorts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install render dependencies
+        run: pip install numpy websockets
+      - name: Download episode
+        uses: actions/download-artifact@v4
+        with:
+          name: episode
+          path: episode
+      - name: Render shard ${{ matrix.shard }}/4
+        run: python scripts/render.py ../episode frames --shard ${{ matrix.shard }}/4 --resume
+      - name: Upload frames
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.shard }}
+          path: episode/build/frames
+          retention-days: 7
+
+  encode:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: 3d-science-shorts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install encode dependencies
+        run: pip install numpy imageio-ffmpeg
+      - name: Download episode
+        uses: actions/download-artifact@v4
+        with:
+          name: episode
+          path: episode
+      - name: Download all frame shards
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: episode/build/frames
+      - name: Write frames meta
+        run: python scripts/render.py ../episode frames --meta-only
+      - name: Encode mp4
+        run: python scripts/encode.py ../episode
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: lamplighter
+          path: |
+            episode/out/short.mp4
+            episode/story.json
+            episode/build/script.txt
+          retention-days: 14

@@ -1,0 +1,65 @@
+{
+  "title": "The last lamplighter",
+  "subject": "blocks",
+  "tail": 0.6,
+  "blocks": [
+    {"id": "street", "type": "lamplighter"}
+  ],
+  "shots": [
+    {"id": 1, "at": 0, "end": 3.4, "scene": "street", "view": "street",
+     "voice": "In nineteen sixty-seven, the city switched off its gas lamps.",
+     "depthMix": 0.62, "mist": 0.34,
+     "state": {"row": 0, "lit": 0},
+     "move": {"launch": true, "orbit": [-0.08, 0]},
+     "transition": {"type": "cut"}},
+
+    {"id": 2, "at": 3.4, "end": 6.6, "scene": "street", "view": "walk",
+     "voice": "One street kept one man, a coat, and a brass pole.",
+     "depthMix": 0.34, "mist": 0.3,
+     "state": {"row": 1, "lit": 0},
+     "move": {"track": 0.06, "push": 0.04},
+     "transition": {"type": "whip", "out": 0.15, "in": -0.16}},
+
+    {"id": 3, "at": 6.6, "end": 9.8, "scene": "street", "view": "lamp",
+     "voice": "Every evening, he reaches into the same iron cage.",
+     "depthMix": 0.12, "mist": 0.26,
+     "state": {"row": 1, "lit": 0},
+     "move": {"push": 0.06},
+     "transition": {"type": "push", "push": 0.18}},
+
+    {"id": 4, "at": 9.8, "end": 12.6, "scene": "street", "view": "lamp",
+     "voice": "On the third try, the gas catches.",
+     "depthMix": 0.1, "mist": 0.24,
+     "state": {"row": 1, "lit": 1},
+     "move": {"push": 0.05, "crane": 0.03},
+     "transition": {"type": "match"}},
+
+    {"id": 5, "at": 12.6, "end": 16.0, "scene": "street", "view": "walk",
+     "voice": "Sixty lamps. One hour. No meter running.",
+     "depthMix": 0.34, "mist": 0.3,
+     "state": {"row": 4, "lit": 1},
+     "move": {"push": -0.08, "track": -0.05},
+     "transition": {"type": "swap", "radius": 0.13}},
+
+    {"id": 6, "at": 16.0, "end": 19.4, "scene": "street", "view": "row",
+     "voice": "Some nights, the fog eats the far end of the street.",
+     "depthMix": 0.7, "mist": 0.42,
+     "state": {"row": 5, "lit": 1},
+     "move": {"push": 0.06},
+     "transition": {"type": "whip", "out": -0.15, "in": 0.16}},
+
+    {"id": 7, "at": 19.4, "end": 22.6, "scene": "street", "view": "row",
+     "voice": "So he turns around and counts his lights.",
+     "depthMix": 0.7, "mist": 0.38,
+     "state": {"row": 6, "lit": 1},
+     "move": {"push": -0.12, "crane": 0.04},
+     "transition": {"type": "match"}},
+
+    {"id": 8, "at": 22.6, "end": 26.4, "scene": "street", "view": "street",
+     "voice": "That is the whole job. Keep the dark one lamp behind you.",
+     "depthMix": 0.64, "mist": 0.36,
+     "state": {"row": 6, "lit": 1, "look": 0.6},
+     "move": {"push": -0.18, "orbit": [0.1, 0]},
+     "transition": {"type": "push", "push": -0.14}}
+  ]
+}
