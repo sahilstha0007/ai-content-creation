@@ -1,0 +1,64 @@
+name: Etna encode only
+on:
+  workflow_dispatch:
+jobs:
+  encode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: 3d-science-shorts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install numpy imageio-ffmpeg Pillow websockets
+      - name: Get episode and frames (episode includes voice + timing)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p ../episode ../frames-all
+          gh api repos/${{ github.repository }}/actions/runs/49112837086/artifacts --paginate -q '.artifacts[] | select(.name=="episode" or (.name|startswith("frames-"))) | "\(.name) \(.id)"' > /tmp/list.txt
+          cat /tmp/list.txt
+          while read name id; do
+            echo "downloading $name $id"
+            curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/$id/zip" -o "/tmp/$name.zip"
+            if [ "$name" = "episode" ]; then unzip -q -o "/tmp/$name.zip" -d ../episode; else unzip -q -o "/tmp/$name.zip" -d ../frames-all; fi
+          done < /tmp/list.txt
+          find ../episode -name 'words.json' -o -name 'voice.wav' | head
+          find ../frames-all -name 'f*.jpg' | wc -l
+      - name: Get gap frames
+        uses: dawidd6/action-download-artifact@v2
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          run_id: 49120513758
+          name: etna-gap-stills
+          path: gap-stills
+      - name: Merge frames (1495 + 121 gap = 1616) and encode
+        run: |
+          mkdir -p ../episode/build/frames
+          python3 - << 'EOF2'
+          import glob, os, shutil
+          dst = '../episode/build/frames'
+          for f in glob.glob('../frames-all/**/f*.jpg', recursive=True):
+              shutil.copyfile(f, os.path.join(dst, os.path.basename(f)))
+          gap = sorted(glob.glob('gap-stills/**/*.jpg', recursive=True))
+          print('gap stills', len(gap))
+          missing = list(range(314,404)) + list(range(1181,1212))
+          assert len(gap) == len(missing) == 121, (len(gap), len(missing))
+          for f, idx in zip(gap, missing):
+              shutil.copyfile(f, os.path.join(dst, f'f{idx:05d}.jpg'))
+          print('merged frames', len(glob.glob(dst+'/f*.jpg')))
+          EOF2
+          python scripts/render.py ../episode frames --meta-only
+          python scripts/encode.py ../episode
+          ls -lh ../episode/out/
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: etna-final-mp4
+          path: episode/out/short.mp4
+          retention-days: 14
