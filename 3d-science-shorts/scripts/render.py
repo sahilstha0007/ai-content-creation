@@ -134,13 +134,15 @@ class Tab:
 
 
 
-async def capture(page, jobs, software):
+async def capture(page, jobs, software, resume=False):
     with tempfile.TemporaryDirectory(prefix='shorts-', ignore_cleanup_errors=True) as profile:
         tab = Tab(page, 1080, 1920, profile, software)
         try:
             await asyncio.wait_for(tab.open(), 95)
             await tab.eval('document.fonts.ready.then(()=>true)')
             for i, (t, path) in enumerate(jobs):
+                if resume and path.is_file():
+                    continue
                 await asyncio.wait_for(tab.shot(t, path), 60)
                 if i % 30 == 0:
                     print(i + 1, 'of', len(jobs), flush=True)
@@ -155,6 +157,9 @@ def main():
     parser.add_argument('--draft', action='store_true', help='preview nominal timing before recording')
     parser.add_argument('--software', action='store_true')
     parser.add_argument('--times', type=str, help='comma-separated playback seconds for stills')
+    parser.add_argument('--shard', type=str, help='K/N: render only chunk K of N (frames merge by global index)')
+    parser.add_argument('--resume', action='store_true', help='skip frames that already exist')
+    parser.add_argument('--meta-only', action='store_true', help='only write the frames meta for the full run')
     args = parser.parse_args()
     if args.mode == 'frames' and (args.times or args.draft):
         parser.error('--times and --draft apply only to stills')
@@ -170,20 +175,37 @@ def main():
             parser.error('Still time falls outside the episode')
     else:
         times = [0] + [a['at'] + (a['end']-a['at'])*u for a in clock['shots'] for u in (.29,.81)]
+    meta = build / (args.mode + '.json')
+    if args.meta_only:
+        write(meta, {'complete': True, 'clock': digest(clock), 'times': times, 'draft': args.draft})
+        print('Wrote', meta, 'for', len(times), 'frames')
+        return
     root = build / args.mode
     root.mkdir(exist_ok=True)
-    meta = build / (args.mode + '.json')
-    write(meta, {'complete': False})
-    jobs = [(t, root / f'f{i:05d}.jpg') for i, t in enumerate(times)]
-    try:
-        asyncio.run(capture(page, jobs, args.software))
-    except Exception as exc:
-        if args.software:
-            raise
-        print('First pass failed.', str(exc)[:300], 'Retrying from frame one with SwiftShader.')
-        asyncio.run(capture(page, jobs, True))
-    write(meta, {'complete': True, 'clock': digest(clock), 'times': times, 'draft':args.draft})
-    print('Saved', len(times), args.mode, 'in', root)
+    if not args.shard:
+        write(meta, {'complete': False})
+    indexed = list(enumerate(times))
+    if args.shard:
+        k, n = (int(v) for v in args.shard.split('/'))
+        if not 1 <= k <= n:
+            parser.error('--shard needs K/N with 1 <= K <= N')
+        size = math.ceil(len(indexed) / n)
+        indexed = indexed[(k - 1) * size:k * size]
+    jobs = [(t, root / f'f{i:05d}.jpg') for i, t in indexed]
+    if args.resume:
+        jobs = [(t, path) for t, path in jobs if not path.is_file()]
+    print(len(jobs), 'frames to capture', '(shard ' + args.shard + ')' if args.shard else '', flush=True)
+    if jobs:
+        try:
+            asyncio.run(capture(page, jobs, args.software))
+        except Exception as exc:
+            if args.software:
+                raise
+            print('First pass failed.', str(exc)[:300], 'Retrying with SwiftShader from the failed frame.')
+            asyncio.run(capture(page, jobs, True, resume=True))
+    if not args.shard:
+        write(meta, {'complete': True, 'clock': digest(clock), 'times': times, 'draft': args.draft})
+        print('Saved', len(times), args.mode, 'in', root)
 
 
 if __name__ == '__main__':
