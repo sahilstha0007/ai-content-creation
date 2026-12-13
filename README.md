@@ -2,89 +2,56 @@
 
 _2026-12-13 · WSL project folder (`/home/sahil/ai content creation`)_
 
-3D video made with code - authored here, rendered in the cloud (Colab / GitHub Actions).
+Produce 3D vertical videos **without rendering on the laptop**. Author here, render in the cloud.
 
-## Hardware reality check
+Two kits live in `kits/`, both driven by a headless browser (WebGL 2 / SwiftShader on CPU):
 
-- Host: HP Pavilion 15-eh1xxx, Ryzen 7 5700U (8c/16t), ~19.8 GB RAM, Windows 11.
-- WSL2: Debian, AMD integrated Radeon GPU (no CUDA; D3D12 passthrough only).
-- **Conclusion:** local rendering is CPU-only. Author locally, render in the cloud.
+| Kit | What it makes | Entry point |
+|---|---|---|
+| `kits/astra-edits` | Royalty-style 3D film and clip remixes, 1080×1920@60 | `node render.mjs`, `node remix.mjs ./clips` |
+| `kits/3d-science-shorts` | Narrated 3D explainers (Kokoro voice, captions), 1080×1920@30 | `python scripts/render.py EP frames` → `encode.py` |
 
-## What's here
+## Render in the cloud
 
-### 1. 3D science shorts kit (`3d-science-shorts/`)
+**GitHub Actions** (`.github/workflows/`)
+- `astra-render.yml` — manual: mode `preview | full | still | remix`; artifact = `output/`.
+- `3d-science-short.yml` — renders `episode/` from the turtle example; artifact = `episode/out/short.mp4`.
+- `render.yml` — the older pure-numpy neon tunnel renderer.
 
-The main pipeline, imported from `output/imports/3d-science-shorts.zip`.
-It turns a `story.json` into a vertical science explainer:
+**Colab** — `notebooks/colab_render.ipynb`, pick the kit and mode, hit run. Free CPU runtime is enough;
+the T4 is not used because these renderers are WebGL-on-CPU + ffmpeg.
 
-1. **Kokoro** records the narration locally (no API key).
-2. **faster-whisper** (tiny.en) times the words.
-3. The **Three.js renderer** (`renderer/`) draws every frame in headless Chrome
-   (WebGL via SwiftShader when there is no GPU).
-4. **ffmpeg** encodes and loudness-normalises the final mp4.
+## Render locally (CPU only, slow but works)
 
-Docs: `3d-science-shorts/SKILL.md`, `reference/` (story format, procedural 3D workflow,
-camera moves, editing). Examples: `examples/turtle` (30 s, 10 shots) and `examples/harbour`.
-
-The working episode lives in `episode/` at the repo root - the scripts refuse to
-write inside the kit folder. `new_story.py` creates it from an example.
-
-Pipeline commands (from `3d-science-shorts/`):
-
-```bash
-python scripts/setup.py --install        # deps + Kokoro voice + word timer
-python scripts/new_story.py ../episode    # copy the turtle example
-python scripts/voice.py ../episode        # narration + word times
-python scripts/render.py ../episode stills
-python scripts/render.py ../episode frames   # headless Chrome
-python scripts/encode.py ../episode       # -> ../episode/out/short.mp4
+```sh
+scripts/render-astra.sh --still 500     # single frame, ~40 s
+scripts/render-astra.sh --preview       # 432×768 film
 ```
 
-Cloud runners:
+`scripts/render-astra.sh` points at the Playwright Chromium and the extra Debian libs unpacked in
+`/tmp/chromelibs` (no sudo needed). Rebuild those libs with `apt-get download` + `dpkg-deb -x`
+if `/tmp` is cleared.
 
-- **GitHub Actions**: `.github/workflows/3d-science-short.yml`
-  (manual dispatch, uploads `short.mp4` + story/script/sources as artifact).
-- **Colab**: `notebooks/3d_science_shorts_colab.ipynb`.
+## Layout
 
-Notes:
-
-- Chrome or Edge is required for the renderer. In Colab (root user) `render.py`
-  passes `--no-sandbox` automatically.
-- Python 3.10+ (3.11 preferred by the kit).
-
-### 2. Neon tunnel demo (`scripts/render_neon_tunnel.py`)
-
-A small self-contained renderer: numpy perspective projection of a particle
-tunnel piped straight into ffmpeg. Three.js look-alike preview in
-`scenes/neon-tunnel.html`. Runs in Colab via `notebooks/render_neon_tunnel.ipynb`
-or in Actions via `.github/workflows/render.yml`.
-
-## Push to GitHub
-
-```bash
-cd "/home/sahil/ai content creation"
-git init -b main
-git add .
-git commit -m "3d video pipelines"
-# create the repo (web UI or: gh repo create ai-content-creation --public --source .),
-# then:
-git remote add origin git@github.com:sahilstha0007/ai-content-creation.git
-git push -u origin main
+```
+ai content creation/
+├── kits/astra-edits/        # new 3D film + remix kit
+├── kits/3d-science-shorts/  # narrated explainer kit
+├── episodes/demo/           # working copy of the turtle example
+├── notebooks/               # Colab
+├── workflows/               # (kept) YAML drafts; live ones are in .github/workflows
+├── scripts/                 # fix_voice.sh, render-astra.sh, neon tunnel
+├── scenes/  output/         # sources / renders (output is git-ignored)
+└── README.md
 ```
 
-Replace `sahilstha0007` in the notebook clone cells afterwards.
+## Toolchain in WSL
 
-## Cloud options (short version)
+Node 22+/26, npm, ffmpeg 7.1 (libx264), Python 3.13 (+3.11 wanted for the science kit),
+git, gh (logged in as `sahilstha0007`). No local GPU — SwiftShader only.
 
-| Option | Role |
-|---|---|
-| GitHub Actions (CPU) | full pipeline runs, artifacts - free for public repos |
-| Google Colab | the same pipeline interactively, free T4 if a future step needs CUDA |
-| RunPod / Vast.ai | rented GPUs for heavier models |
+## Hardware
 
-## Notes
-
-- Debian's pip is PEP 668 "externally managed" - always use a venv.
-- Tools present in WSL: Python 3.13, git, ffmpeg. No node/npm, no Blender.
-- Files here may be synced by OneDrive on the Windows side - keep big renders in
-  `output/` (git-ignored) or native WSL.
+Host: HP Pavilion 15-eh1xxx, Ryzen 7 5700U, ~19.8 GB RAM, Windows 11, WSL2 Debian.
+AMD iGPU, no CUDA. Colab T4 / GH Actions CPU are the render targets.

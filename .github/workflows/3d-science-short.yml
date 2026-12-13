@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 90
     defaults:
       run:
-        working-directory: 3d-science-shorts
+        working-directory: kits/3d-science-shorts
 
     steps:
       - uses: actions/checkout@v4
@@ -42,14 +42,19 @@ jobs:
       - name: Record narration (Kokoro)
         run: python scripts/voice.py ../episode
 
+      - name: Install Chromium
+        run: |
+          sudo apt-get update && sudo apt-get install -y chromium
+          sudo ln -sf /usr/bin/chromium /usr/local/bin/google-chrome
+
       - name: Render check stills
         run: |
-          python scripts/render.py ../episode stills
+          python scripts/render.py ../episode stills --software
           python scripts/check.py ../episode --stills
         continue-on-error: true
 
       - name: Render frames (headless Chrome)
-        run: python scripts/render.py ../episode frames
+        run: python scripts/render.py ../episode frames --software
 
       - name: Encode mp4
         run: python scripts/encode.py ../episode
