@@ -11,6 +11,10 @@ from common import FPS, digest, project, read, timeline, write
 RATE = 48000
 LUFS = -14.0
 CEILING = -1.0
+# Tame speech peaks first: without this the true-peak ceiling caps the
+# loudness gain and the -14 LUFS target is unreachable.
+PRE = ('acompressor=threshold=-16dB:ratio=3:attack=8:release=120:knee=4,'
+       'alimiter=limit=0.85:attack=5:release=60,')
 
 
 def ffmpeg(*args, report=False):
@@ -23,8 +27,8 @@ def ffmpeg(*args, report=False):
     return run.stderr
 
 
-def measure(path, target=LUFS, peak=-1.8):
-    effect = f'loudnorm=I={target}:TP={peak}:LRA=7'
+def measure(path, target=LUFS, peak=-1.8, pre=''):
+    effect = pre + f'loudnorm=I={target}:TP={peak}:LRA=7'
     log = ffmpeg('-i', str(path), '-map', '0:a:0', '-vn', '-af',
                  effect + ':print_format=json', '-f', 'null', '-', report=True)
     try:
@@ -50,7 +54,7 @@ def master(source, output, frames):
     # The AAC encoder can add overshoots. Retry only the audio from the original WAV.
     target, peak = LUFS, -1.8
     for attempt in range(4):
-        effect, levels = measure(source, target, peak)
+        effect, levels = measure(source, target, peak, pre=PRE)
         if not attempt:
             print('Source', report(levels))
         effect += (f":measured_I={levels['input_i']}:measured_TP={levels['input_tp']}"
