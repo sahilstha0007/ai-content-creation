@@ -1,0 +1,17 @@
+name: Etna gap upload
+on:
+  workflow_dispatch:
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload gap stills from repo
+        uses: actions/upload-artifact@v4
+        with:
+          name: etna-gap-stills2
+          path: episodes/etna-zafferana/build/stills
+          retention-days: 14
+      - name: List
+        run: find episodes/etna-zafferana/build/stills -name '*.jpg' | sort | head -3; find episodes/etna-zafferana/build/stills -name '*.jpg' | wc -l
