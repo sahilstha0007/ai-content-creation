@@ -616,14 +616,14 @@ function applyCamera(setName, u, t) {
   } else if (setName === 'heart') {
     // inside the chamber: pull back, stay low
     const a = lerp(-0.8, 0.6, smooth(u));
-    const rad = lerp(16, 10.5, smooth(u));
-    camera.position.set(Math.sin(a) * rad, lerp(2.6, 0.2, smooth(u)), Math.cos(a) * rad);
+    const rad = lerp(7.0, 4.4, smooth(u));
+    camera.position.set(Math.sin(a) * rad, lerp(1.6, 0.1, smooth(u)), Math.cos(a) * rad);
     camera.lookAt(0, -0.2, 0);
     camera.position.add(shake(0.07, 6.5));
   } else if (setName === 'lung') {
     const a = lerp(0.45, -0.45, smooth(u));
-    const rad = lerp(15, 11, smooth(u));
-    camera.position.set(Math.sin(a) * rad, lerp(2.2, 0.6, smooth(u)), Math.cos(a) * rad);
+    const rad = lerp(9.0, 6.4, smooth(u));
+    camera.position.set(Math.sin(a) * rad, lerp(1.8, 0.5, smooth(u)), Math.cos(a) * rad);
     camera.lookAt(0, 0.2, -2);
   } else if (setName === 'vessel') {
     const path = vesselSet.userData.path;
@@ -631,20 +631,20 @@ function applyCamera(setName, u, t) {
     const p = path.getPointAt(k);
     const ahead = path.getPointAt(Math.min(0.99, k + 0.04));
     // sit inside the tube, slightly below centre so the highway reads as a road
-    camera.position.copy(p).add(new THREE.Vector3(0, -1.5 + Math.sin(u * 2.4) * 0.5, 0));
-    camera.lookAt(ahead.x, ahead.y - 1.2, ahead.z);
+    camera.position.copy(p).add(new THREE.Vector3(0, -0.9 + Math.sin(u * 2.4) * 0.35, 0));
+    camera.lookAt(ahead.x, ahead.y - 0.6, ahead.z);
     camera.position.add(shake(0.05, 9));
   } else if (setName === 'brain') {
     // back off so the whole neuron and its synapse fit
     const a = lerp(-0.45, 0.45, smooth(u));
-    const rad = lerp(9.5, 7.2, smooth(u));
+    const rad = lerp(7.6, 5.6, smooth(u));
     camera.position.set(Math.sin(a) * rad, lerp(1.2, 0.2, smooth(u)), Math.cos(a) * rad + 1.0);
     camera.lookAt(0, -0.35, 1.0);
   } else if (setName === 'tissue') {
     // wide enough to hold germ + neutrophil together
     const a = lerp(-0.5, 0.35, smooth(u));
-    const rad = lerp(17, 12.5, smooth(u));
-    camera.position.set(Math.sin(a) * rad, lerp(2.0, 0.4, smooth(u)), Math.cos(a) * rad);
+    const rad = lerp(8.6, 6.6, smooth(u));
+    camera.position.set(Math.sin(a) * rad, lerp(1.4, 0.2, smooth(u)), Math.cos(a) * rad);
     camera.lookAt(-1.0, 0.0, -1.0);
     camera.position.add(shake(0.06, 7.2));
   }
