@@ -48,7 +48,8 @@ jobs:
       - name: Export browser env
         working-directory: roblox-reel
         run: |
-          CH=$(node -e 'const{chromium}=require("playwright-core");console.log(chromium.executablePath())')
+          CH=$(find ~/.cache/ms-playwright -maxdepth 4 -name chrome -type f | sort | tail -1)
+          echo "found chrome: $CH"
           echo "CHROME=$CH" >> "$GITHUB_ENV"
           echo "CHROME_PATH=$CH" >> "$GITHUB_ENV"
           echo "CHROME_ARGS=--no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader --enable-webgl --ignore-gpu-blocklist" >> "$GITHUB_ENV"
